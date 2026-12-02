@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:12,000
+यह है SMSPort, WhatsApp Business के लिए एक पूरा platform. यहाँ से आप chats, campaigns और automation सब एक जगह संभाल सकते हैं.
+
+2
+00:00:13,000 --> 00:00:21,000
+ऊपर Pricing पर click करके आप सभी plans और उनकी कीमत देख सकते हैं.
+
+3
+00:00:22,000 --> 00:00:31,000
+पहले से account है? तो Login पर click कीजिए, अपना email और password डालिए, और Continue दबाइए.

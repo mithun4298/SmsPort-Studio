@@ -1,0 +1,5 @@
+# SMSPort Studio Python tools
+edge-tts==7.4.2      # Hindi voice (tools/tts_hi.py)
+# Optional: free offline voice test (tools/kokoro_samples.py)
+kokoro-onnx==0.4.7
+soundfile

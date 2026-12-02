@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Large / generated media: keep out of git
+models/
+output/*
+!output/.gitkeep
+voices/*
+!voices/.gitkeep
+screens/*
+!screens/.gitkeep
+references/*
+!references/.gitkeep
+!references/README.md
+videos/*/test-results/
+**/.hyperframes/
+
+# Never commit keys
+.env
+*.key
