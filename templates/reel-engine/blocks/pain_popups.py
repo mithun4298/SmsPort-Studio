@@ -17,8 +17,8 @@ CSS = """
 <style>
 .pp-head { text-align:center; margin-bottom:34px; max-width:940px; }
 .pp-head .h-line { font-size:76px; font-weight:900; letter-spacing:-0.03em; line-height:1.08; color:#fff; }
-.pp-stage { position:relative; width:940px; height:1120px; }
-.pp-phone { position:absolute; left:250px; top:120px; width:440px; height:880px; background:#111827; border-radius:56px; padding:12px; box-shadow:0 30px 80px rgba(0,0,0,.5); }
+.pp-stage { position:relative; width:940px; height:1180px; }
+.pp-phone { position:absolute; left:210px; top:40px; width:520px; height:1080px; background:#111827; border-radius:56px; padding:12px; box-shadow:0 0 0 3px rgba(239,68,68,.35), 0 30px 90px rgba(239,68,68,.25); }
 .pp-screen { width:100%; height:100%; border-radius:46px; overflow:hidden; background:#0b141a; position:relative; }
 .pp-top { height:110px; background:#1f2c34; display:flex; align-items:flex-end; padding:0 24px 18px; color:#e9edef; font-size:30px; font-weight:800; }
 .pp-row { height:92px; display:flex; align-items:center; gap:16px; padding:0 20px; border-bottom:1px solid #1f2c34; }
@@ -27,10 +27,10 @@ CSS = """
 .pp-row b { display:block; width:60%; height:16px; border-radius:8px; background:#3b4a54; }
 .pp-row s { display:block; width:85%; height:12px; border-radius:6px; background:#26353d; margin-top:10px; }
 .pp-row em { width:40px; height:40px; border-radius:50%; background:#25d366; color:#0b141a; font-style:normal; font-size:20px; font-weight:900; display:flex; align-items:center; justify-content:center; }
-.pp-face { position:absolute; left:0; top:0; width:240px; text-align:center; }
+.pp-face { position:absolute; left:0; top:-10px; width:260px; z-index:3; text-align:center; }
 .pp-face .f { font-size:170px; line-height:1; }
 .pp-face span { display:block; margin-top:6px; font-size:28px; font-weight:800; color:#fca5a5; }
-.pp-alert { position:absolute; width:620px; left:160px; background:#fff; border-radius:28px; padding:22px 26px; display:flex; align-items:center; gap:20px;
+.pp-alert { position:absolute; width:740px; left:100px; z-index:4; background:#fff; border-radius:28px; padding:22px 26px; display:flex; align-items:center; gap:20px;
   border:4px solid #ef4444; box-shadow:0 24px 60px rgba(239,68,68,.45); opacity:0; }
 .pp-alert .ic { width:80px; height:80px; border-radius:22px; background:#ef4444; color:#fff; font-size:44px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .pp-alert b { display:block; font-size:38px; color:#991b1b; letter-spacing:-0.01em; }
@@ -59,7 +59,7 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
     )
     cards = []
     for i, a in enumerate(alerts):
-        y = 260 + i * 190
+        y = 330 + i * 230
         rot = (-3, 2.5, -2, 3)[i % 4]
         cards.append(
             f'<div class="pp-alert ppa{i}" style="top:{y}px"><div class="ic">{html.escape(a.get("icon", "⚠"))}</div>'
@@ -67,7 +67,7 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
         )
         t = a0 + i * gap
         tweens.append(f'tl.fromTo("#sc-{sid} .ppa{i}", {{opacity:0, scale:1.35, rotation:{rot * 3}}}, {{opacity:1, scale:1, rotation:{rot}, duration:0.22, ease:"back.out(2)"}}, {t:.2f});')
-        tweens.append(f'tl.fromTo("#sc-{sid} .pp-red", {{opacity:0.35}}, {{opacity:0, duration:0.2}}, {t:.2f});')
+        tweens.append(f'tl.fromTo("#sc-{sid} .pp-red", {{opacity:0.35}}, {{opacity:0, duration:0.2, immediateRender:false}}, {t:.2f});')
         tweens.append(f'tl.fromTo("#sc-{sid} .pp-stage", {{x:-16}}, {{x:0, duration:0.05, yoyo:true, repeat:3, ease:"none"}}, {t:.2f});')
         add_sfx(ctx, "error", t, vol=0.5)
 

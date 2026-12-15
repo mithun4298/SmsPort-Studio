@@ -112,12 +112,12 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
 
         enter = s.get("enter", "flash" if i else "cut")
         if enter == "slide":
-            tweens.append(f'tl.fromTo("#sc-{sid} .sts{i}", {{opacity:1, x:{win_w}}}, {{opacity:1, x:0, duration:0.32, ease:"power3.out"}}, {t0 - 0.05:.2f});')
+            tweens.append(f'tl.fromTo("#sc-{sid} .sts{i}", {{opacity:1, x:{win_w}}}, {{opacity:1, x:0, duration:0.32, ease:"power3.out", immediateRender:false}}, {t0 - 0.05:.2f});')
             add_sfx(ctx, "swoosh_in", t0 - 0.05, vol=0.4)
         else:
             tweens.append(f'tl.fromTo("#sc-{sid} .sts{i}", {{opacity:0}}, {{opacity:1, duration:0.05}}, {t0:.2f});')
             if enter == "flash":
-                tweens.append(f'tl.fromTo("#sc-{sid} .st-flash", {{opacity:0.9}}, {{opacity:0, duration:0.22}}, {t0:.2f});')
+                tweens.append(f'tl.fromTo("#sc-{sid} .st-flash", {{opacity:0.9}}, {{opacity:0, duration:0.22, immediateRender:false}}, {t0:.2f});')
                 add_sfx(ctx, "swoosh_out", t0, vol=0.38)
         if i < len(shots) - 1:
             tweens.append(f'tl.to("#sc-{sid} .sts{i}", {{opacity:0, duration:0.05}}, {t1 + 0.25:.2f});')
@@ -152,8 +152,12 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
             tweens.append(f'tl.to("#sc-{sid} .st-cursor", {{x:{px:.0f}, y:{py:.0f}, duration:0.45, ease:"power2.inOut"}}, {max(t0, tc - 0.5):.2f});')
             tweens.append(f'tl.to("#sc-{sid} .st-cursor", {{scale:0.82, duration:0.07, yoyo:true, repeat:1}}, {tc:.2f});')
             ripples.append(f'<div class="st-ripple str{i}" style="left:{px:.0f}px;top:{py:.0f}px"></div>')
-            tweens.append(f'tl.fromTo("#sc-{sid} .str{i}", {{opacity:0.95, scale:0.3}}, {{opacity:0, scale:1.7, duration:0.45}}, {tc:.2f});')
+            tweens.append(f'tl.fromTo("#sc-{sid} .str{i}", {{opacity:0.95, scale:0.3}}, {{opacity:0, scale:1.7, duration:0.45, immediateRender:false}}, {tc:.2f});')
             add_sfx(ctx, "click", tc, vol=0.55)
+
+        if not s.get("click") and cursor_on:
+            tweens.append(f'tl.to("#sc-{sid} .st-cursor", {{opacity:0, duration:0.1}}, {t0:.2f});')
+            cursor_on = False
 
         if s.get("toast"):
             to = s["toast"]

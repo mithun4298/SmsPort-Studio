@@ -127,7 +127,7 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
             tweens.append(f'tl.to("#sc-{sid} .bc-cursor", {{x:{px:.1f}, y:{py:.1f}, duration:0.4, ease:"power2.inOut"}}, {t_ev - 0.4:.2f});')
             if f.get("press", True):
                 overlay.append(f'<div class="bc-ripple bcr{i}" style="left:{px:.1f}px;top:{py:.1f}px"></div>')
-                tweens.append(f'tl.fromTo("#sc-{sid} .bcr{i}", {{opacity:0.95, scale:0.3}}, {{opacity:0, scale:1.6, duration:0.45}}, {t_ev:.2f});')
+                tweens.append(f'tl.fromTo("#sc-{sid} .bcr{i}", {{opacity:0.95, scale:0.3}}, {{opacity:0, scale:1.6, duration:0.45, immediateRender:false}}, {t_ev:.2f});')
                 tweens.append(f'tl.to("#sc-{sid} .bc-cursor", {{scale:0.82, duration:0.07, yoyo:true, repeat:1}}, {t_ev:.2f});')
                 add_sfx(ctx, f.get("sfx", "click"), t_ev, vol=0.5)
             if f.get("highlight"):
@@ -137,7 +137,7 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
                 t_off = at(ev[nxt]["t"]) - 0.1 if nxt and nxt in ev else st + dur - 0.3
                 tweens.append(f'tl.to("#sc-{sid} .bch{i}", {{opacity:0, duration:0.15}}, {t_off:.2f});')
         if f.get("chip"):
-            tweens.append(f'tl.fromTo("#sc-{sid} .bcc{i}", {{opacity:0, y:24, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.25, ease:"back.out(1.8)"}}, {t_ev - 0.1:.2f});')
+            tweens.append(f'tl.fromTo("#sc-{sid} .bcc{i}", {{opacity:0, y:24, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.25, ease:"back.out(1.8)"}}, {t_ev + 0.05:.2f});')
             nxt_t = st + dur - 0.25
             for g in cfg["focus"][i + 1:]:
                 if g.get("chip") and g["event"] in ev:
@@ -190,7 +190,8 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
         <div class="bc-url"><span class="lock">🔒</span><span>{url_html}</span></div></div>
       <div class="bc-view" style="height:{view_h}px">
         <div class="bc-cam" style="width:{vid_w}px;height:{vid_h}px">
-          <video id="vid-{sid}" src="{src}" muted playsinline style="width:{vid_w}px;height:{vid_h}px"
+          {f'<img src="{_copy_asset(ctx, cfg["hold_img"])}" style="position:absolute;left:0;top:0;width:{vid_w}px;height:{vid_h}px" />' if cfg.get("hold_img") else ""}
+          <video id="vid-{sid}" src="{src}" muted playsinline style="position:relative;width:{vid_w}px;height:{vid_h}px"
             data-start="{t_vid:.2f}" data-duration="{seg_scene:.2f}" data-media-start="{m0:.2f}" data-playback-start="{m0:.2f}"
             data-playback-rate="{rate:.3f}" data-track-index="3"></video>
           {"".join(overlay)}
