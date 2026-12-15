@@ -18,7 +18,8 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
         )
     elif cfg.get("top_kicker"):
         kicker = html.escape(cfg["top_kicker"])
-        header_html = f'<div class="wa-kicker">{kicker}</div>'
+        k_style = f' style="color:{html.escape(cfg["kicker_color"])}"' if cfg.get("kicker_color") else ""
+        header_html = f'<div class="wa-kicker"{k_style}>{kicker}</div>'
         add_sfx(ctx, "pop", st + 0.12, vol=0.55)
         tweens.append(
             f'tl.fromTo("#sc-{sid} .wa-kicker", {{opacity:0, scale:0.65, y:-16}}, '
@@ -49,12 +50,13 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
         cap_kw = kinetic_words(f"{sid}c", cfg["bottom_caption"], st + 1.1, 0.24, tweens)
         caption_html = f'<div class="wa-caption">{cap_kw}</div>'
 
+    phone_style = f' style="height:{int(cfg["phone_height"])}px"' if cfg.get("phone_height") else ""
     contact = html.escape(cfg.get("contact", "SMSPort Desk"))
     initials = html.escape(cfg.get("initials", "SP"))
     status = html.escape(cfg.get("status", "online"))
 
     inner = f'''    {header_html}
-    <div class="wa-phone">
+    <div class="wa-phone"{phone_style}>
       <div class="wa-screen">
         <div class="wa-statusbar">
           <span>9:41</span>

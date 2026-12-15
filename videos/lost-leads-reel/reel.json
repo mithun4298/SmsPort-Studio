@@ -1,0 +1,138 @@
+{
+  "theme": "mint",
+  "music": "funk-soul/burnt-sunset-groove.mp3",
+  "music_volume": 0.16,
+  "music_swell_volume": 0.28,
+  "auto_duck": true,
+  "voice": {
+    "language_code": "en-IN"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "notif_storm",
+      "title": "You're [red:losing leads!]",
+      "clock": "11:42",
+      "min_duration": 3.0,
+      "tts": "Imagine spending twenty thousand rupees"
+    },
+    {
+      "id": "ads",
+      "block": "ad_spend",
+      "title": "[red:₹20,000] on [it:Insta + FB] ads",
+      "spend_steps": [
+        "₹0",
+        "₹3,850",
+        "₹9,400",
+        "₹15,200",
+        "₹20,000"
+      ],
+      "stats": [
+        {
+          "label": "Ad clicks",
+          "value": "1,284"
+        },
+        {
+          "label": "WhatsApp chats",
+          "value": "312"
+        }
+      ],
+      "flow": [
+        "👆 Ad click",
+        "💬 WhatsApp"
+      ],
+      "min_duration": 5.0,
+      "tts": "on Instagram and Facebook ads to generate customers. People click your ad."
+    },
+    {
+      "id": "chat",
+      "block": "wa_chat_phone",
+      "contact": "Rahul · Ad Lead",
+      "initials": "R",
+      "status": "online",
+      "messages": [
+        {
+          "from": "in",
+          "text": "Hi, I'm interested 👋",
+          "time": "11:42"
+        },
+        {
+          "from": "in",
+          "text": "Can you share the price?",
+          "time": "11:58"
+        },
+        {
+          "from": "in",
+          "text": "Is the offer still on?",
+          "time": "12:40"
+        },
+        {
+          "from": "in",
+          "text": "Hello?? 😕",
+          "time": "1:15"
+        }
+      ],
+      "bottom_caption": "But what happens [red:next?]",
+      "min_duration": 5.5,
+      "tts": "They message you on WhatsApp. But what happens next?",
+      "top_kicker": "No reply ⏳",
+      "kicker_color": "#ef4444",
+      "phone_height": 900
+    },
+    {
+      "id": "busy",
+      "block": "split_busy",
+      "title": "You're [red:busy.] Leads [red:wait.]",
+      "times": [
+        "11:45 AM",
+        "2:30 PM",
+        "7:10 PM"
+      ],
+      "right_tag": "No follow-up",
+      "drain_label": "Ad money wasted",
+      "wasted_steps": [
+        "₹2,400",
+        "₹6,900",
+        "₹11,500"
+      ],
+      "tts": "You are busy. Your sales team is occupied. Some messages remain unanswered. Some leads never receive a follow-up. And slowly, your advertising money starts going to waste."
+    },
+    {
+      "id": "freeze",
+      "block": "focus_beat",
+      "style": "statement",
+      "mood": "dark",
+      "enter": "zoom",
+      "tag": "⏸ PAUSE",
+      "title": "[red:The problem isn't always your ads.]",
+      "subtitle": "It's your [it:WhatsApp management.]",
+      "subtitle_at": 2.2,
+      "tts": "The problem isn't always your marketing. Sometimes, it's your WhatsApp management."
+    },
+    {
+      "id": "inbox",
+      "block": "shared_inbox",
+      "title": "One [em:WhatsApp] platform. [it:Whole team.]",
+      "card_title": "Team Inbox",
+      "auto_reply": "Hi Rahul! 👋 Here's our price list & demo link.",
+      "chips": [
+        "Shared inbox",
+        "Auto replies",
+        "Team routing"
+      ],
+      "min_duration": 6.5,
+      "tts": "With SMS Port, you can manage conversations, automate replies, and organise your sales team, through one WhatsApp platform."
+    },
+    {
+      "id": "cta",
+      "block": "comment_cta",
+      "kicker": "Stop losing track of your leads.",
+      "title": "Manage every [it:conversation.]",
+      "keyword": "LEADS",
+      "dm_title": "Free WhatsApp Lead Management Guide",
+      "dm_sub": "Sent to your DMs ✓",
+      "min_duration": 7.0,
+      "tts": "Stop generating leads just to lose track of them. Comment LEADS, and I'll send you our free WhatsApp Lead Management Guide."
+    }
+  ]
+}
