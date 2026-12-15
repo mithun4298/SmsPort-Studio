@@ -85,10 +85,11 @@ def main() -> None:
             mp3,
             speaker=V["speaker"],
             model=V["model"],
-            language_code=V["language_code"],
-            pace=V["pace"],
-            pitch=V["pitch"],
-            loudness=V["loudness"],
+            language_code=V.get("language_code", "hi-IN"),
+            pace=float(V.get("pace", 1)),
+            pitch=float(V["pitch"]) if V.get("pitch") is not None else None,
+            loudness=float(V["loudness"]) if V.get("loudness") is not None else None,
+            speech_sample_rate=int(V.get("speech_sample_rate", 24000)),
             trim=True,
         )
         dur = tts_sarvam.audio_duration(mp3)

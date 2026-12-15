@@ -8,9 +8,9 @@ import pathlib
 import shutil
 import subprocess
 import sys
-import httpx
+from sarvamai import SarvamAI
 
-DEFAULT_SPEAKER = "ritu_hi_social"
+DEFAULT_SPEAKER = "ritu_mr_insurance"
 DEFAULT_MODEL = "bulbul:v4-flash"
 FFMPEG = shutil.which("ffmpeg") or str(
     pathlib.Path.home() / "AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe"
@@ -80,39 +80,36 @@ def synthesize(
     speaker: str = DEFAULT_SPEAKER,
     model: str = DEFAULT_MODEL,
     language_code: str = "hi-IN",
-    pace: float = 1.12,
-    pitch: float = 0.1,
-    loudness: float = 1.6,
+    pace: float = 1.0,
+    pitch: float | None = None,
+    loudness: float | None = None,
     speech_sample_rate: int = 24000,
     trim: bool = True,
 ) -> pathlib.Path:
-    """Synthesize speech via Sarvam /text-to-speech/stream and save MP3."""
+    """Synthesize speech via Sarvam SDK text_to_speech.convert_stream and save MP3."""
     api_key = load_api_key()
     out.parent.mkdir(parents=True, exist_ok=True)
-    payload = {
+    client = SarvamAI(api_subscription_key=api_key)
+    kwargs = {
         "text": text,
-        "target_language_code": language_code,
+        "language_code": language_code,
         "speaker": speaker,
         "model": model,
         "pace": pace,
         "speech_sample_rate": speech_sample_rate,
-        "pitch": pitch,
-        "loudness": loudness,
         "output_audio_codec": "mp3",
         "output_audio_bitrate": "128k",
     }
-    headers = {
-        "api-subscription-key": api_key,
-        "content-type": "application/json",
-    }
-    with httpx.Client(timeout=60.0) as client:
-        resp = client.post(
-            "https://api.sarvam.ai/text-to-speech/stream",
-            json=payload,
-            headers=headers,
-        )
-        resp.raise_for_status()
-        out.write_bytes(resp.content)
+    if pitch is not None:
+        kwargs["pitch"] = pitch
+    if loudness is not None:
+        kwargs["loudness"] = loudness
+
+    stream = client.text_to_speech.convert_stream(**kwargs)
+    with open(out, "wb") as f:
+        for chunk in stream:
+            if chunk:
+                f.write(chunk)
     if trim:
         trim_edges(out)
     return out

@@ -34,7 +34,7 @@ Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_ree
 2. **Create `videos/<reel-name>/reel.json`:**
    - Pick a **`theme`** (`templates/reel-engine/themes/`): `mint` (`Vextro`-style), `tech-grid` (`Wabsyin`-style), `paper-kit` (`WA CRM`-style), or `dark-neon`.
    - Pick a **`music`** track or category folder (e.g. `"chillhop"`, `"activities/2-am-debug-loop.mp3"`, `"funk-soul"`).
-   - Optional **`voice`** override (defaults to `brand/brand.json` `"ritu_hi_social"`, or set `"speaker": "sunny_hi_reels"`, `"shubh_enhi_ads"`, `"ritu_hi_medical"`, etc.).
+   - Optional **`voice`** override (defaults to `brand/brand.json` `"ritu_mr_insurance"`, or set `"speaker": "ritu_hi_social"`, `"sunny_hi_reels"`, `"shubh_enhi_ads"`, `"ritu_hi_medical"`, etc.).
    - Assemble **`scenes`** from modular blocks in `templates/reel-engine/blocks/`:
      - `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `cta_brand`, or `custom` (for one-off bespoke HTML/GSAP scenes).
    - Use `[em:...]` (brand accent) and `[red:...]` (danger/highlight) inline tags in titles for automatic word-by-word kinetic reveals.

@@ -23,11 +23,10 @@
   "voice": {
     "provider": "sarvam",
     "model": "bulbul:v4-flash",
-    "speaker": "ritu_hi_social",
+    "speaker": "ritu_mr_insurance",
     "language_code": "hi-IN",
-    "pace": 1.12,
-    "pitch": 0.1,
-    "loudness": 1.6
+    "pace": 1,
+    "speech_sample_rate": 24000
   },
   "audio": {
     "music_default": "brand/audio/music/chillhop/soft-gold-sky.mp3",

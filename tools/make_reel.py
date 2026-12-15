@@ -43,9 +43,10 @@ def generate_voices(reel_path: pathlib.Path, skip_voice: bool = False) -> None:
             "provider": v_cfg.get("provider", "sarvam"),
             "speaker": v_cfg["speaker"],
             "model": v_cfg["model"],
-            "pace": v_cfg["pace"],
-            "pitch": v_cfg["pitch"],
-            "loudness": v_cfg["loudness"],
+            "pace": v_cfg.get("pace", 1),
+            "pitch": v_cfg.get("pitch"),
+            "loudness": v_cfg.get("loudness"),
+            "speech_sample_rate": v_cfg.get("speech_sample_rate", 24000),
         }, sort_keys=True)
         sig = hashlib.sha1(sig_payload.encode("utf-8")).hexdigest()[:12]
 
@@ -60,9 +61,10 @@ def generate_voices(reel_path: pathlib.Path, skip_voice: bool = False) -> None:
                     speaker=v_cfg["speaker"],
                     model=v_cfg["model"],
                     language_code=v_cfg.get("language_code", "hi-IN"),
-                    pace=float(v_cfg["pace"]),
-                    pitch=float(v_cfg["pitch"]),
-                    loudness=float(v_cfg["loudness"]),
+                    pace=float(v_cfg.get("pace", 1)),
+                    pitch=float(v_cfg["pitch"]) if v_cfg.get("pitch") is not None else None,
+                    loudness=float(v_cfg["loudness"]) if v_cfg.get("loudness") is not None else None,
+                    speech_sample_rate=int(v_cfg.get("speech_sample_rate", 24000)),
                     trim=True,
                 )
             cache[sid] = sig
