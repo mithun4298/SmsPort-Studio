@@ -16,8 +16,8 @@
       "clock": "10:18",
       "stagger": 0.11,
       "min_duration": 3.2,
-      "tts": "Most businesses think the official WhatsApp Business API takes days of tech work and developer setup.",
-      "pace": 1.12
+      "tts": "Most businesses think the official WhatsApp Business API takes days of developer setup.",
+      "pace": 1.2
     },
     {
       "id": "pain",
@@ -43,8 +43,8 @@
           "sub": "Too many bulk messages"
         }
       ],
-      "tts": "So they keep using normal WhatsApp on one phone. Losing chats, missing follow-ups, and getting blocked on bulk messages.",
-      "pace": 1.1
+      "tts": "So they stay on one phone. Losing chats, missing follow-ups, and getting blocked on bulk messages.",
+      "pace": 1.18
     },
     {
       "id": "golive",
@@ -62,7 +62,8 @@
         {
           "event": "tap_signup",
           "zoom": 1.0,
-          "chip": "Tap Get Started"
+          "chip": "Tap Get Started",
+          "chip_lead": 0.9
         },
         {
           "event": "form",
@@ -71,9 +72,10 @@
           "click": false
         }
       ],
-      "tts": "But you can go live with your own WhatsApp AI marketing workspace, in under two minutes. Here's how. Go to SMS Port dot in, and tap Get Started.",
-      "pace": 1.1,
-      "hold_img": "assets/signup-empty.png"
+      "tts": "But you can go live with your own WhatsApp AI marketing workspace, in under two minutes. Go to SMS Port dot in, and tap Get Started.",
+      "pace": 1.2,
+      "hold_img": "assets/signup-empty.png",
+      "chips_y": 900
     },
     {
       "id": "form",
@@ -148,7 +150,7 @@
         ]
       ],
       "tts": "Enter your name, your business workspace name, work email, a password, and your WhatsApp number. Then pick your business category.",
-      "pace": 1.08,
+      "pace": 1.16,
       "hold_img": "assets/signup-filled.png",
       "mood": "dark",
       "pitch": 0.0
@@ -204,7 +206,18 @@
             "sub": "One click from your inbox",
             "at": 0.45,
             "y": 760
-          }
+          },
+          "patches": [
+            {
+              "x": 0.376,
+              "y": 0.478,
+              "w": 0.2,
+              "h": 0.036,
+              "text": "rahul@glowskin.studio",
+              "size": 20,
+              "weight": 500
+            }
+          ]
         },
         {
           "img": "assets/docs/connect-whatsapp-start.webp",
@@ -212,14 +225,14 @@
           "weight": 1.0,
           "enter": "slide",
           "from": [
-            0.28,
-            0.3,
-            0.45
+            0.24,
+            0.24,
+            0.38
           ],
           "to": [
+            0.2,
             0.22,
-            0.26,
-            0.4
+            0.32
           ],
           "click": [
             0.144,
@@ -235,13 +248,13 @@
           "enter": "flash",
           "from": [
             0.3,
-            0.32,
-            0.45
+            0.3,
+            0.4
           ],
           "to": [
-            0.28,
+            0.26,
             0.36,
-            0.4
+            0.34
           ],
           "toast": {
             "icon": "✓",
@@ -252,8 +265,8 @@
           }
         }
       ],
-      "tts": "Tap Create workspace, verify your email in one click, and you're straight inside SMS Port onboarding, to connect your official Meta WhatsApp Business account.",
-      "pace": 1.1
+      "tts": "Create your workspace, verify your email in one click, and you're straight inside SMS Port onboarding, to connect your official Meta WhatsApp account.",
+      "pace": 1.2
     },
     {
       "id": "features",
@@ -266,14 +279,14 @@
           "url": "smsport.in · Bot Builder",
           "label": "[em:AI] Chatbots",
           "from": [
-            0.35,
+            0.38,
             0.42,
-            0.45
+            0.36
           ],
           "to": [
-            0.62,
+            0.6,
             0.42,
-            0.42
+            0.32
           ]
         },
         {
@@ -310,7 +323,7 @@
         }
       ],
       "tts": "No messy spreadsheets. No coding. Just AI chatbots, bulk campaigns, Flows, and a shared team inbox, ready to run.",
-      "pace": 1.1,
+      "pace": 1.18,
       "mood": "night",
       "pitch": 0.05
     },
@@ -324,7 +337,7 @@
       "dm_sub": "Sent to your DMs ✓",
       "min_duration": 6.5,
       "tts": "Comment START, and I'll send you the direct signup link, plus our two minute setup guide.",
-      "pace": 1.1
+      "pace": 1.15
     }
   ]
 }
