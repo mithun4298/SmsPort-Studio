@@ -137,7 +137,8 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
                 t_off = at(ev[nxt]["t"]) - 0.1 if nxt and nxt in ev else st + dur - 0.3
                 tweens.append(f'tl.to("#sc-{sid} .bch{i}", {{opacity:0, duration:0.15}}, {t_off:.2f});')
         if f.get("chip"):
-            tweens.append(f'tl.fromTo("#sc-{sid} .bcc{i}", {{opacity:0, y:24, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.25, ease:"back.out(1.8)"}}, {t_ev + 0.05:.2f});')
+            t_chip = t_ev + 0.05 - float(f.get("chip_lead", 0))
+            tweens.append(f'tl.fromTo("#sc-{sid} .bcc{i}", {{opacity:0, y:24, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.25, ease:"back.out(1.8)"}}, {t_chip:.2f});')
             nxt_t = st + dur - 0.25
             for g in cfg["focus"][i + 1:]:
                 if g.get("chip") and g["event"] in ev:

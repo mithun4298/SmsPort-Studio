@@ -35,7 +35,7 @@ CSS = """
 .st-url span b { color:#059669; font-weight:700; }
 .st-view { position:relative; overflow:hidden; background:#f8fafc; }
 .st-shot { position:absolute; left:0; top:0; opacity:0; }
-.st-shot img { position:absolute; left:0; top:0; transform-origin:0 0; display:block; }
+.st-shot img { position:absolute; left:0; top:0; display:block; }
 .st-cursor { position:absolute; width:44px; height:60px; z-index:6; left:0; top:0; opacity:0; }
 .st-cursor svg { width:100%; height:100%; filter:drop-shadow(0 3px 4px rgba(0,0,0,.4)); }
 .st-ripple { position:absolute; width:90px; height:90px; margin:-45px 0 0 -45px; border-radius:50%; border:6px solid #10b981; z-index:5; opacity:0; }
@@ -107,8 +107,14 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
 
         a = cam(s.get("from", [0.5, 0.5, 1.0]))
         b = cam(s.get("to", s.get("from", [0.5, 0.5, 0.9])))
-        html_shots.append(f'<div class="st-shot sts{i}" style="width:{win_w}px;height:{view_h}px"><img src="{src}" style="width:{iw}px;height:{ih}px" /></div>')
-        tweens.append(f'tl.fromTo("#sc-{sid} .sts{i} img", {{x:{a[0]}, y:{a[1]}, scale:{a[2]}}}, {{x:{b[0]}, y:{b[1]}, scale:{b[2]}, duration:{sd:.2f}, ease:"power2.inOut"}}, {t0:.2f});')
+        patches = "".join(
+            f'<div style="position:absolute;left:{pt["x"] * iw:.0f}px;top:{pt["y"] * ih:.0f}px;width:{pt["w"] * iw:.0f}px;height:{pt["h"] * ih:.0f}px;'
+            f'background:{pt.get("bg", "#fff")};color:{pt.get("color", "#0f172a")};font-size:{pt.get("size", 20)}px;font-weight:{pt.get("weight", 500)};'
+            f'display:flex;align-items:center;white-space:nowrap;font-family:Inter,Arial,sans-serif">{html.escape(pt.get("text", ""))}</div>'
+            for pt in s.get("patches", [])
+        )
+        html_shots.append(f'<div class="st-shot sts{i}" style="width:{win_w}px;height:{view_h}px"><div class="st-img" style="position:absolute;left:0;top:0;width:{iw}px;height:{ih}px;transform-origin:0 0"><img src="{src}" style="width:{iw}px;height:{ih}px" />{patches}</div></div>')
+        tweens.append(f'tl.fromTo("#sc-{sid} .sts{i} .st-img", {{x:{a[0]}, y:{a[1]}, scale:{a[2]}}}, {{x:{b[0]}, y:{b[1]}, scale:{b[2]}, duration:{sd:.2f}, ease:"power2.inOut"}}, {t0:.2f});')
 
         enter = s.get("enter", "flash" if i else "cut")
         if enter == "slide":
