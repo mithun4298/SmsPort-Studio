@@ -92,9 +92,11 @@ def kinetic_words(cls_prefix: str, items: list[tuple[str, str]], start_t: float,
 tweens = []
 scene_html = []
 
-# Ambient gentle background drift
+# Ambient gentle background drift + subtle concentric ring pulse
 tweens.append(f'tl.fromTo("#orb-l", {{x:-60, y:-40}}, {{x:80, y:120, duration:{TOTAL:.2f}, ease:"sine.inOut"}}, 0);')
 tweens.append(f'tl.fromTo("#orb-r", {{x:60, y:80}}, {{x:-80, y:-100, duration:{TOTAL:.2f}, ease:"sine.inOut"}}, 0);')
+tweens.append(f'tl.fromTo("#bg-ring", {{scale:0.92, opacity:0.35}}, {{scale:1.08, opacity:0.6, duration:{TOTAL / 2:.2f}, ease:"sine.inOut"}}, 0);')
+tweens.append(f'tl.to("#bg-ring", {{scale:0.92, opacity:0.35, duration:{TOTAL / 2:.2f}, ease:"sine.inOut"}}, {TOTAL / 2:.2f});')
 
 # ------------------------------------------------------------------
 # SCENE 1: HOOK (hook_1 + hook_2)
@@ -149,9 +151,12 @@ tweens.append(f'tl.fromTo("#sc-hook", {{opacity:0, y:20}}, {{opacity:1, y:0, dur
 tweens.append(f'tl.fromTo("#sc-hook .vx-phone", {{opacity:0, y:45, scale:0.95}}, {{opacity:1, y:0, scale:1, duration:0.4, ease:"power3.out"}}, {s1_st + 0.15:.2f});')
 tweens.append(f'tl.fromTo("#sc-hook .ci1", {{opacity:0, x:-24}}, {{opacity:1, x:0, duration:0.28}}, {s1_st + 0.6:.2f});')
 tweens.append(f'tl.fromTo("#sc-hook .missed-banner", {{opacity:0, scale:0.86}}, {{opacity:1, scale:1, duration:0.32, ease:"back.out(1.7)"}}, {s1_st + 1.5:.2f});')
+for k, dx in enumerate((-7, 7, -5, 5, 0)):
+    tweens.append(f'tl.to("#sc-hook .missed-banner", {{x:{dx}, duration:0.06}}, {s1_st + 1.88 + k * 0.06:.2f});')
 tweens.append(f'tl.fromTo("#sc-hook .tp1", {{opacity:0, x:-40}}, {{opacity:1, x:0, duration:0.28, ease:"back.out(1.5)"}}, {h2_st + 0.15:.2f});')
 tweens.append(f'tl.fromTo("#sc-hook .tp2", {{opacity:0, x:40}}, {{opacity:1, x:0, duration:0.28, ease:"back.out(1.5)"}}, {h2_st + 0.65:.2f});')
 tweens.append(f'tl.fromTo("#sc-hook .tp3", {{opacity:0, x:-40}}, {{opacity:1, x:0, duration:0.28, ease:"back.out(1.5)"}}, {h2_st + 1.15:.2f});')
+tweens.append(f'tl.to("#sc-hook .vx-phone", {{y:-8, duration:{s1_dur - 1.2:.2f}, ease:"sine.inOut"}}, {s1_st + 1.0:.2f});')
 tweens.append(f'tl.to("#sc-hook", {{opacity:0, scale:0.97, duration:0.18}}, {s1_end - 0.18:.2f});')
 
 # ------------------------------------------------------------------
@@ -228,6 +233,7 @@ tweens.append(f'tl.fromTo("#sc-mistakes", {{opacity:0}}, {{opacity:1, duration:0
 tweens.append(f'tl.fromTo("#sc-mistakes .mk1", {{opacity:0, y:36, scale:0.95}}, {{opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.5)"}}, {s3_st + 0.95:.2f});')
 tweens.append(f'tl.fromTo("#sc-mistakes .mk2", {{opacity:0, y:36, scale:0.95}}, {{opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.5)"}}, {m2_st + 0.08:.2f});')
 tweens.append(f'tl.fromTo("#sc-mistakes .mk3", {{opacity:0, y:36, scale:0.95}}, {{opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.5)"}}, {m3_st + 0.08:.2f});')
+tweens.append(f'tl.to("#sc-mistakes .mistake-list", {{y:-10, duration:1.8, ease:"sine.inOut"}}, {m3_st + 0.5:.2f});')
 tweens.append(f'tl.to("#sc-mistakes", {{opacity:0, scale:0.97, duration:0.18}}, {s3_end - 0.18:.2f});')
 
 # ------------------------------------------------------------------
@@ -261,6 +267,7 @@ tweens.append(f'tl.fromTo("#sc-solution", {{opacity:0, x:50}}, {{opacity:1, x:0,
 tweens.append(f'tl.fromTo("#sc-solution .sol-card", {{opacity:0, y:34, scale:0.94}}, {{opacity:1, y:0, scale:1, duration:0.4, ease:"back.out(1.5)"}}, {s4_st + 0.3:.2f});')
 tweens.append(f'tl.to("#sc-solution .sf-pending", {{opacity:0, duration:0.15}}, {s4_st + 1.45:.2f});')
 tweens.append(f'tl.fromTo("#sc-solution .sf-ok", {{opacity:0, scale:0.86}}, {{opacity:1, scale:1, duration:0.3, ease:"back.out(1.8)"}}, {s4_st + 1.55:.2f});')
+tweens.append(f'tl.to("#sc-solution .sol-card", {{y:-12, scale:1.02, duration:{s4_dur - 2.1:.2f}, ease:"sine.inOut"}}, {s4_st + 1.9:.2f});')
 tweens.append(f'tl.to("#sc-solution", {{opacity:0, scale:0.97, duration:0.18}}, {s4_end - 0.18:.2f});')
 
 # ------------------------------------------------------------------
@@ -299,7 +306,7 @@ scene_html.append(f'''
   </div>''')
 
 tweens.append(f'tl.fromTo("#sc-bot", {{opacity:0}}, {{opacity:1, duration:0.2}}, {s5_st:.2f});')
-tweens.append(f'tl.fromTo("#sc-bot .bot-card", {{opacity:0, y:34}}, {{opacity:1, y:0, duration:0.35}}, {s5_st + 0.15:.2f});')
+tweens.append(f'tl.fromTo("#sc-bot .bot-card", {{opacity:0, y:34, scale:0.96}}, {{opacity:1, y:0, scale:1, duration:0.35}}, {s5_st + 0.15:.2f});')
 tweens.append(f'tl.fromTo("#sc-bot .bc-msg", {{opacity:0, x:24}}, {{opacity:1, x:0, duration:0.28}}, {s5_st + 0.45:.2f});')
 tweens.append(f'tl.fromTo("#sc-bot .bc-slots", {{opacity:0, y:18}}, {{opacity:1, y:0, duration:0.3}}, {s5_st + 0.95:.2f});')
 tweens.append(f'tl.fromTo("#vx-cur", {{opacity:0, x:140, y:90}}, {{opacity:1, x:0, y:0, duration:0.45, ease:"power2.out"}}, {s5_st + 1.45:.2f});')
@@ -308,6 +315,7 @@ tweens.append(f'tl.to("#sc-bot .bs.target", {{scale:1.08, duration:0.18, ease:"b
 tweens.append(f'tl.fromTo("#vx-rip", {{opacity:0.9, scale:0.2}}, {{opacity:0, scale:2.4, duration:0.45}}, {s5_st + 1.97:.2f});')
 tweens.append(f'tl.to("#vx-cur", {{opacity:0, duration:0.18}}, {s5_st + 2.3:.2f});')
 tweens.append(f'tl.fromTo("#sc-bot .bc-confirm", {{opacity:0, y:24, scale:0.94}}, {{opacity:1, y:0, scale:1, duration:0.36, ease:"back.out(1.6)"}}, {s5_st + 2.5:.2f});')
+tweens.append(f'tl.to("#sc-bot .bot-card", {{y:-10, duration:{s5_dur - 2.9:.2f}, ease:"sine.inOut"}}, {s5_st + 2.7:.2f});')
 tweens.append(f'tl.to("#sc-bot", {{opacity:0, scale:0.97, duration:0.18}}, {s5_end - 0.18:.2f});')
 
 # ------------------------------------------------------------------
@@ -331,15 +339,15 @@ scene_html.append(f'''
     <div class="rep-card">
       <div class="rc-top"><span>Today's Clinic Report</span><em>Live Sync</em></div>
       <div class="rc-metric">
-        <div class="rc-lbl"><span>Booked via Bot</span><b class="cnt c1">48</b></div>
+        <div class="rc-lbl"><span>Booked via Bot</span><b class="cnt-box"><i class="cn c1a">0</i><i class="cn c1b">24</i><i class="cn c1c">48</i></b></div>
         <div class="rc-track"><div class="rc-fill rf1"></div></div>
       </div>
       <div class="rc-metric">
-        <div class="rc-lbl"><span>Auto Confirmed</span><b class="cnt c2">46</b></div>
+        <div class="rc-lbl"><span>Auto Confirmed</span><b class="cnt-box"><i class="cn c2a">0</i><i class="cn c2b">22</i><i class="cn c2c">46</i></b></div>
         <div class="rc-track"><div class="rc-fill rf2"></div></div>
       </div>
       <div class="rc-metric">
-        <div class="rc-lbl"><span>Reminders Sent</span><b class="cnt c3">46</b></div>
+        <div class="rc-lbl"><span>Reminders Sent</span><b class="cnt-box"><i class="cn c3a">0</i><i class="cn c3b">22</i><i class="cn c3c">46</i></b></div>
         <div class="rc-track"><div class="rc-fill rf3 blue"></div></div>
       </div>
       <div class="rc-sync-row">
@@ -354,7 +362,13 @@ tweens.append(f'tl.fromTo("#sc-report .rep-card", {{opacity:0, y:30}}, {{opacity
 tweens.append(f'tl.fromTo("#sc-report .rf1", {{width:"0%"}}, {{width:"96%", duration:0.8, ease:"power2.out"}}, {s6_st + 0.6:.2f});')
 tweens.append(f'tl.fromTo("#sc-report .rf2", {{width:"0%"}}, {{width:"92%", duration:0.8, ease:"power2.out"}}, {s6_st + 1.0:.2f});')
 tweens.append(f'tl.fromTo("#sc-report .rf3", {{width:"0%"}}, {{width:"92%", duration:0.8, ease:"power2.out"}}, {s6_st + 1.4:.2f});')
+for idx_k, off_k in ((1, 0.6), (2, 1.0), (3, 1.4)):
+    tweens.append(f'tl.to("#sc-report .c{idx_k}a", {{opacity:0, duration:0.05}}, {s6_st + off_k + 0.2:.2f});')
+    tweens.append(f'tl.fromTo("#sc-report .c{idx_k}b", {{opacity:0}}, {{opacity:1, duration:0.05}}, {s6_st + off_k + 0.22:.2f});')
+    tweens.append(f'tl.to("#sc-report .c{idx_k}b", {{opacity:0, duration:0.05}}, {s6_st + off_k + 0.55:.2f});')
+    tweens.append(f'tl.fromTo("#sc-report .c{idx_k}c", {{opacity:0, scale:1.18}}, {{opacity:1, scale:1, duration:0.2, ease:"back.out(1.8)"}}, {s6_st + off_k + 0.57:.2f});')
 tweens.append(f'tl.fromTo("#sc-report .rc-sync-row", {{opacity:0, y:20}}, {{opacity:1, y:0, duration:0.35, ease:"back.out(1.6)"}}, {s6_st + 2.0:.2f});')
+tweens.append(f'tl.to("#sc-report .rep-card", {{y:-10, duration:{s6_dur - 2.4:.2f}, ease:"sine.inOut"}}, {s6_st + 2.2:.2f});')
 tweens.append(f'tl.to("#sc-report", {{opacity:0, scale:0.97, duration:0.18}}, {s6_end - 0.18:.2f});')
 
 # ------------------------------------------------------------------
@@ -420,8 +434,13 @@ scene_html.append(f'''
 
 tweens.append(f'tl.fromTo("#sc-cta", {{opacity:0}}, {{opacity:1, duration:0.25}}, {s8_st:.2f});')
 tweens.append(f'tl.fromTo("#sc-cta .cp1", {{opacity:0, y:24}}, {{opacity:1, y:0, duration:0.32}}, {s8_st + 0.9:.2f});')
+tweens.append(f'tl.to("#sc-cta .cp1", {{scale:1.05, duration:0.45, ease:"sine.inOut"}}, {s8_st + 2.8:.2f});')
+tweens.append(f'tl.to("#sc-cta .cp1", {{scale:1.0, duration:0.45, ease:"sine.inOut"}}, {s8_st + 3.25:.2f});')
 tweens.append(f'tl.fromTo("#sc-cta .cp2", {{opacity:0, scale:0.88}}, {{opacity:1, scale:1, duration:0.32, ease:"back.out(1.8)"}}, {s8_st + 1.65:.2f});')
 tweens.append(f'tl.fromTo("#sc-cta .cp-bell", {{opacity:0, scale:0.5, rotation:-18}}, {{opacity:1, scale:1, rotation:0, duration:0.35, ease:"back.out(2)"}}, {s8_st + 2.1:.2f});')
+tweens.append(f'tl.to("#sc-cta .cp-bell", {{rotation:14, duration:0.15}}, {s8_st + 2.55:.2f});')
+tweens.append(f'tl.to("#sc-cta .cp-bell", {{rotation:-10, duration:0.15}}, {s8_st + 2.7:.2f});')
+tweens.append(f'tl.to("#sc-cta .cp-bell", {{rotation:0, duration:0.15}}, {s8_st + 2.85:.2f});')
 tweens.append(f'tl.fromTo("#sc-cta .cta-brand", {{opacity:0, y:24}}, {{opacity:1, y:0, duration:0.4}}, {s8_st + 2.4:.2f});')
 
 C = BRAND["colors"]
@@ -460,10 +479,15 @@ page = f'''<!doctype html>
       .orb {{ position:absolute; border-radius:999px; filter:blur(110px); opacity:0.45; pointer-events:none; }}
       #orb-l {{ width:640px; height:640px; left:-180px; top:-120px; background:#a7f3d0; }}
       #orb-r {{ width:640px; height:640px; right:-180px; bottom:100px; background:#bae6fd; }}
+      .bg-ring {{
+        position:absolute; left:90px; top:510px; width:900px; height:900px; border-radius:50%;
+        border:2px solid rgba(16,185,129,0.12); box-shadow:0 0 0 110px rgba(16,185,129,0.04);
+        pointer-events:none;
+      }}
 
       /* Minimal Vextro-style top brand pill */
       .series-pill {{
-        position:absolute; top:76px; left:50%; transform:translateX(-50%);
+        position:absolute; top:76px; left:0; right:0; width:fit-content; margin:0 auto;
         background:#fff; padding:12px 28px; border-radius:99px; z-index:30;
         display:flex; align-items:center; justify-content:center;
         box-shadow:0 10px 28px rgba(15,23,42,0.08); border:1px solid rgba(15,23,42,0.06);
@@ -472,9 +496,10 @@ page = f'''<!doctype html>
 
       .clip {{ position:absolute; inset:0; }}
       .scene {{
-        padding:186px 56px 120px 56px; display:flex; flex-direction:column; align-items:center;
+        padding:168px 56px 120px 56px; display:flex; flex-direction:column;
+        align-items:center; justify-content:center;
       }}
-      .scene.center-scene {{ justify-content:center; padding-top:160px; }}
+      .scene.center-scene {{ padding-top:160px; }}
 
       /* Kinetic Headlines */
       .head-stack {{ text-align:center; margin-bottom:38px; }}
@@ -624,8 +649,10 @@ page = f'''<!doctype html>
         font-style:normal; background:#ecfdf5; color:var(--em); padding:8px 18px;
         border-radius:99px; font-size:22px;
       }}
-      .rc-lbl {{ display:flex; justify-content:space-between; font-size:28px; font-weight:700; margin-bottom:10px; }}
-      .rc-lbl b {{ font-size:38px; color:var(--ink); }}
+      .rc-lbl {{ display:flex; justify-content:space-between; align-items:center; font-size:28px; font-weight:700; margin-bottom:10px; }}
+      .cnt-box {{ position:relative; width:80px; height:44px; display:inline-block; text-align:right; }}
+      .cn {{ position:absolute; right:0; top:0; font-style:normal; font-size:38px; color:var(--ink); }}
+      .c1b, .c1c, .c2b, .c2c, .c3b, .c3c {{ opacity:0; }}
       .rc-track {{ width:100%; height:22px; background:#f1f5f9; border-radius:99px; overflow:hidden; }}
       .rc-fill {{ height:100%; background:var(--emerald); border-radius:99px; }}
       .rc-fill.blue {{ background:var(--blue); }}
@@ -674,6 +701,7 @@ page = f'''<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="{W}" data-height="{H}" data-fps="30">
       <div class="orb" id="orb-l"></div>
       <div class="orb" id="orb-r"></div>
+      <div class="bg-ring" id="bg-ring"></div>
       <div class="series-pill"><img src="assets/logo-wide.png" alt="SMSPort" /></div>
       {"".join(scene_html)}
       {"".join(audio_html)}
