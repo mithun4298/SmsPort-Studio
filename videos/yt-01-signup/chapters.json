@@ -1,0 +1,13 @@
+{
+  "_doc": "YouTube chapters: the chapter starts where narration cue `cue` starts in the rendered video. Titles per language; missing languages fall back to en.",
+  "chapters": [
+    { "cue": 1,  "title": { "en": "Intro" } },
+    { "cue": 2,  "title": { "en": "What you need" } },
+    { "cue": 3,  "title": { "en": "Open the signup page" } },
+    { "cue": 4,  "title": { "en": "Name and business" } },
+    { "cue": 6,  "title": { "en": "Email, password and phone" } },
+    { "cue": 10, "title": { "en": "Create your workspace" } },
+    { "cue": 12, "title": { "en": "Verify your email" } },
+    { "cue": 14, "title": { "en": "What's next" } }
+  ]
+}

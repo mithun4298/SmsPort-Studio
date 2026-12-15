@@ -1,0 +1,55 @@
+1
+00:00:01,000 --> 00:00:14,000
+Want to send WhatsApp messages to all your customers, reply to them from one inbox, and let a chatbot answer when you're busy? That's SMSPort. In the next four minutes we'll create your SMSPort account, step by step, from zero.
+
+2
+00:00:15,000 --> 00:00:30,000
+Before we start, keep three things ready: an email address you can open right now, a password of at least eight characters, and your phone number. That's it. You don't need your WhatsApp Business account yet. We'll connect that in the next episode.
+
+3
+00:00:31,000 --> 00:00:40,000
+Open your browser and go to smsport dot in slash signup. You can also open the login page and click Create Account. Both take you to the same form.
+
+4
+00:00:41,000 --> 00:00:56,000
+First, Full name. Type your own name, because you'll be the owner of this workspace. Next, Business name. This becomes the name of your workspace, so use the name your team and customers know. It needs at least three characters.
+
+5
+00:00:57,000 --> 00:01:05,000
+One tip: if your team already uses SMSPort, don't sign up again. Ask the owner to invite you instead. We cover invites in episode ten.
+
+6
+00:01:06,000 --> 00:01:18,000
+Now your email. Use a work email that stays with the business, not the personal email of someone who might leave one day. You may need to verify it, so pick one you can open now.
+
+7
+00:01:19,000 --> 00:01:25,000
+Then a password, at least eight characters. Click the eye icon to check what you typed.
+
+8
+00:01:26,000 --> 00:01:40,000
+Next, your WhatsApp phone number, with the country code. Plus nine one for India. Quick note: this number is only the contact number for your account. It does not connect WhatsApp yet. That happens inside the workspace.
+
+9
+00:01:41,000 --> 00:01:45,000
+Finally, choose the business category that fits you best.
+
+10
+00:01:46,000 --> 00:02:05,000
+Look at the Create workspace button. If it's grey, one field is still empty or too short. Once everything is valid, it turns active. Click it once and wait. You'll see Creating workspace while SMSPort sets things up. Your account and your workspace are created together, and you become the owner.
+
+11
+00:02:06,000 --> 00:02:12,000
+If you see An account with this email already exists, you already have an account. Just log in instead.
+
+12
+00:02:13,000 --> 00:02:32,000
+Next, SMSPort may ask you to verify your email. Open your inbox and click the link in the email from SMSPort. It works for 24 hours. Can't find it? Check spam, or click Resend verification email. Typed the wrong address? Click Logout and sign up again with the right one.
+
+13
+00:02:33,000 --> 00:02:40,000
+Once you're verified, your workspace opens with a setup checklist. That's it, your SMSPort account is ready.
+
+14
+00:02:41,000 --> 00:02:58,000
+In the next episode, we'll connect your WhatsApp Business number, so you can start sending messages. Then we'll create your first template and send your first campaign. Subscribe so you don't miss it, and see you in episode two.

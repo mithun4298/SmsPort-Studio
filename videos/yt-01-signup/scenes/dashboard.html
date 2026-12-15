@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>
+.window { left: 150px; top: 150px; width: 1290px; }
+.side { position: absolute; left: 1490px; top: 210px; width: 340px; display: flex; flex-direction: column; gap: 22px; }
+.done { padding: 28px; font-size: 30px; font-weight: 800; display: flex; gap: 18px; align-items: center; }
+.done .t { width: 58px; height: 58px; border-radius: 50%; background: #10b981; color: #fff; display: grid; place-items: center; font-size: 34px; flex: none; }
+.step { padding: 18px 22px; font-size: 24px; font-weight: 700; display: flex; gap: 14px; align-items: center; }
+.step .n { width: 40px; height: 40px; border-radius: 12px; background: #e6f9ef; color: #059669; display: grid; place-items: center; font-weight: 800; flex: none; }
+.step.ok .n { background: #10b981; color: #fff; }
+.hd { font-size: 20px; font-weight: 800; letter-spacing: .12em; color: #64748b; margin-top: 8px; }
+</style></head><body>
+<div class="window fade" id="w"><div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><div class="url">smsport.in/dashboard</div></div>
+  <img class="shot" src="assets/dashboard-docs.png" width="1290" alt=""></div>
+<div class="side">
+  <div class="done card pop" id="d"><span class="t">✓</span>Your SMSPort account is ready</div>
+  <div class="hd fade" id="h">SETUP CHECKLIST</div>
+  <div class="step card ok pop" id="s1"><span class="n">✓</span>Create workspace</div>
+  <div class="step card pop" id="s2"><span class="n">2</span>Connect WhatsApp</div>
+  <div class="step card pop" id="s3"><span class="n">3</span>Create a template</div>
+  <div class="step card pop" id="s4"><span class="n">4</span>Send first campaign</div>
+</div>
+<script>window.show = (id) => document.getElementById(id).classList.add('in');</script>
+</body></html>

@@ -1,0 +1,22 @@
+@font-face { font-family: 'Jakarta'; src: url('/fonts/PlusJakartaSans.ttf'); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: 'Jakarta', 'Segoe UI', sans-serif; color: #0f172a;
+  background: radial-gradient(1200px 700px at 15% 10%, #d1fae5 0%, transparent 60%),
+              radial-gradient(1000px 700px at 90% 95%, #e0f2fe 0%, transparent 60%),
+              linear-gradient(160deg, #e6f9ef 0%, #ffffff 48%, #f1f5f9 100%); }
+.fade { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+.fade.in { opacity: 1; transform: none; }
+.pop { opacity: 0; transform: scale(.85); transition: opacity .45s ease, transform .55s cubic-bezier(.3,1.5,.5,1); }
+.pop.in { opacity: 1; transform: none; }
+.em { color: #059669; } .red { color: #dc2626; }
+.chip { display: inline-flex; align-items: center; gap: 14px; background: #fff; border: 2px solid #d1fae5; border-radius: 999px;
+  padding: 16px 30px; font-size: 34px; font-weight: 700; box-shadow: 0 10px 30px rgba(15,23,42,.08); }
+.chip .ic { width: 50px; height: 50px; border-radius: 50%; background: #e6f9ef; display: grid; place-items: center; font-size: 26px; }
+.card { background: #fff; border-radius: 28px; box-shadow: 0 24px 60px rgba(15,23,42,.12); border: 1px solid #e2e8f0; }
+.window { position: absolute; background: #0b1530; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 80px rgba(2,6,23,.35); border: 1px solid #cbd5e1; }
+.window .bar { height: 54px; background: #f1f5f9; display: flex; align-items: center; gap: 10px; padding: 0 20px; border-bottom: 1px solid #e2e8f0; }
+.window .dot { width: 14px; height: 14px; border-radius: 50%; } .d1 { background: #f87171; } .d2 { background: #fbbf24; } .d3 { background: #34d399; }
+.window .url { margin-left: 18px; flex: 1; height: 36px; border-radius: 10px; background: #fff; border: 1px solid #e2e8f0; display: flex; align-items: center;
+  padding: 0 16px; font-size: 20px; color: #334155; font-family: 'Segoe UI', sans-serif; }
+.window img.shot { display: block; }

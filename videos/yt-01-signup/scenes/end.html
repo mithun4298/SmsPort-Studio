@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>
+.wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 820px 820px; gap: 80px; justify-content: center; align-content: center; padding-bottom: 60px; }
+.left { display: flex; flex-direction: column; gap: 30px; justify-content: center; }
+.left img { width: 560px; }
+.left h2 { font-size: 70px; font-weight: 800; line-height: 1.08; letter-spacing: -.02em; }
+.url { font-size: 44px; font-weight: 800; color: #059669; }
+.sub { display: inline-flex; align-self: flex-start; align-items: center; gap: 14px; background: #dc2626; color: #fff; font-size: 32px; font-weight: 800; border-radius: 16px; padding: 16px 32px; box-shadow: 0 12px 30px rgba(220,38,38,.3); }
+.hd { font-size: 24px; font-weight: 800; letter-spacing: .16em; color: #64748b; margin-bottom: 8px; }
+.list { display: flex; flex-direction: column; gap: 22px; justify-content: center; }
+.ep { display: flex; gap: 26px; align-items: center; padding: 30px 34px; }
+.ep .n { width: 84px; height: 84px; border-radius: 22px; background: #e6f9ef; color: #059669; font-size: 40px; font-weight: 800; display: grid; place-items: center; flex: none; }
+.ep.next { border: 3px solid #10b981; } .ep.next .n { background: #10b981; color: #fff; }
+.ep b { font-size: 38px; display: block; } .ep span.s { font-size: 24px; color: #475569; font-weight: 500; }
+</style></head><body>
+<div class="wrap">
+  <div class="left">
+    <img class="fade" id="l" src="assets/logo-wide.png" alt="SMSPort">
+    <h2 class="fade" id="t">Your account is ready.<br><span class="em">Next: connect WhatsApp.</span></h2>
+    <div class="url fade" id="u">smsport.in</div>
+    <div class="sub pop" id="s">▶ Subscribe</div>
+  </div>
+  <div class="list">
+    <div class="hd fade" id="h">NEXT EPISODES</div>
+    <div class="ep card next pop" id="e2"><span class="n">2</span><div><b>Connect WhatsApp</b><span class="s">Link your WhatsApp Business number</span></div></div>
+    <div class="ep card pop" id="e3"><span class="n">3</span><div><b>Workspace &amp; Live Chat</b><span class="s">Your team inbox</span></div></div>
+    <div class="ep card pop" id="e4"><span class="n">4</span><div><b>Your first template</b><span class="s">Then send your first campaign</span></div></div>
+  </div>
+</div>
+<script>window.show = (id) => document.getElementById(id).classList.add('in');</script>
+</body></html>

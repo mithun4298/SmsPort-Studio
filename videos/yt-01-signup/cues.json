@@ -1,0 +1,76 @@
+{
+  "_doc": "Written by tests/yt-01-signup.spec.mjs: cue windows in ms from the start of the recording.",
+  "recordedMs": 177058,
+  "cues": [
+    {
+      "cue": 1,
+      "startMs": 168,
+      "endMs": 15340
+    },
+    {
+      "cue": 2,
+      "startMs": 16195,
+      "endMs": 30819
+    },
+    {
+      "cue": 3,
+      "startMs": 31628,
+      "endMs": 41332
+    },
+    {
+      "cue": 4,
+      "startMs": 43736,
+      "endMs": 57682
+    },
+    {
+      "cue": 5,
+      "startMs": 58405,
+      "endMs": 68346
+    },
+    {
+      "cue": 6,
+      "startMs": 69080,
+      "endMs": 80328
+    },
+    {
+      "cue": 7,
+      "startMs": 81045,
+      "endMs": 86700
+    },
+    {
+      "cue": 8,
+      "startMs": 87892,
+      "endMs": 101728
+    },
+    {
+      "cue": 9,
+      "startMs": 102449,
+      "endMs": 106476
+    },
+    {
+      "cue": 10,
+      "startMs": 106993,
+      "endMs": 126716
+    },
+    {
+      "cue": 11,
+      "startMs": 127447,
+      "endMs": 134065
+    },
+    {
+      "cue": 12,
+      "startMs": 134947,
+      "endMs": 152041
+    },
+    {
+      "cue": 13,
+      "startMs": 152920,
+      "endMs": 159990
+    },
+    {
+      "cue": 14,
+      "startMs": 160901,
+      "endMs": 173844
+    }
+  ]
+}

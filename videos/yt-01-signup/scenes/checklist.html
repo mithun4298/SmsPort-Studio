@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>
+.wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 170px; gap: 30px; }
+h2 { font-size: 72px; font-weight: 800; letter-spacing: -.02em; }
+.list { display: flex; gap: 34px; margin-top: 30px; }
+.item { width: 470px; padding: 40px 36px; }
+.item .ic { width: 86px; height: 86px; border-radius: 24px; background: #e6f9ef; display: grid; place-items: center; font-size: 44px; margin-bottom: 22px; }
+.item h3 { font-size: 42px; font-weight: 800; }
+.item p { font-size: 26px; color: #475569; margin-top: 10px; font-weight: 500; }
+.tick { float: right; width: 52px; height: 52px; border-radius: 50%; background: #10b981; color: #fff; font-size: 32px; font-weight: 800; display: grid; place-items: center; }
+.note { margin-top: 30px; display: flex; align-items: center; gap: 22px; padding: 24px 34px; border-radius: 22px; background: #f8fafc; border: 2px dashed #cbd5e1; font-size: 30px; font-weight: 600; color: #334155; }
+.note s { color: #94a3b8; } .tag { font-size: 22px; font-weight: 800; color: #0284c7; background: #e0f2fe; border-radius: 999px; padding: 6px 16px; }
+</style></head><body>
+<div class="wrap">
+  <h2 class="fade" id="h">Keep these <span class="em">3 things</span> ready</h2>
+  <div class="list">
+    <div class="item card pop" id="i1"><span class="tick pop" id="t1">✓</span><div class="ic">✉️</div><h3>Email</h3><p>One you can open right now</p></div>
+    <div class="item card pop" id="i2"><span class="tick pop" id="t2">✓</span><div class="ic">🔒</div><h3>Password</h3><p>At least 8 characters</p></div>
+    <div class="item card pop" id="i3"><span class="tick pop" id="t3">✓</span><div class="ic">📱</div><h3>Phone number</h3><p>With country code, e.g. +91</p></div>
+  </div>
+  <div class="note fade" id="n">WhatsApp Business account? <b class="em">Not needed yet</b> <span class="tag">EPISODE 2</span></div>
+</div>
+<script>window.show = (id) => document.getElementById(id).classList.add('in');</script>
+</body></html>

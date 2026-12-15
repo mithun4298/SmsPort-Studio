@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>
+.browser { position: absolute; left: 260px; top: 250px; width: 1400px; height: 560px; background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 80px rgba(15,23,42,.18); border: 1px solid #e2e8f0; }
+.bar { height: 110px; background: #f1f5f9; display: flex; align-items: center; gap: 14px; padding: 0 34px; border-bottom: 1px solid #e2e8f0; }
+.dot { width: 22px; height: 22px; border-radius: 50%; } .d1 { background: #f87171; } .d2 { background: #fbbf24; } .d3 { background: #34d399; }
+.url { margin-left: 26px; flex: 1; height: 66px; border-radius: 16px; background: #fff; border: 3px solid #10b981; display: flex; align-items: center; padding: 0 26px; font-size: 40px; font-family: 'Segoe UI', sans-serif; color: #0f172a; box-shadow: 0 0 0 8px rgba(16,185,129,.15); }
+.caret { display: inline-block; width: 3px; height: 44px; background: #0f172a; margin-left: 2px; }
+.body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 450px; gap: 22px; color: #94a3b8; font-size: 30px; font-weight: 600; }
+.body img { height: 90px; opacity: .9; }
+</style></head><body>
+<div class="browser">
+  <div class="bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>
+    <div class="url"><span style="color:#64748b">🔒&nbsp;</span><span id="u"></span><span class="caret"></span></div></div>
+  <div class="body"><img src="assets/logo-wide.png" alt="SMSPort"><div>Type the address and press Enter</div></div>
+</div>
+<script>window.typeUrl = (s, ms) => { let i = 0; const u = document.getElementById('u'); const t = setInterval(() => { u.textContent = s.slice(0, ++i); if (i >= s.length) clearInterval(t); }, ms); };</script>
+</body></html>

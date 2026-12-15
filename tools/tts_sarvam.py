@@ -116,10 +116,19 @@ def synthesize(
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        raise SystemExit("Usage: python tools/tts_sarvam.py <text-file-utf8> <out.mp3> [speaker]")
-    txt = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8").strip()
-    spk = sys.argv[3] if len(sys.argv) > 3 else DEFAULT_SPEAKER
-    out_file = pathlib.Path(sys.argv[2])
-    synthesize(txt, out_file, speaker=spk)
+    import argparse
+
+    ap = argparse.ArgumentParser(description="Sarvam Bulbul TTS (key from env / .env, never printed)")
+    ap.add_argument("text_file")
+    ap.add_argument("out_mp3")
+    ap.add_argument("speaker", nargs="?", default=DEFAULT_SPEAKER)
+    ap.add_argument("--lang", default="hi-IN", help="Sarvam language_code, e.g. hi-IN or en-IN")
+    ap.add_argument("--pace", type=float, default=1.0)
+    ap.add_argument("--pitch", type=float, default=None)
+    ap.add_argument("--loudness", type=float, default=None)
+    args = ap.parse_args()
+    txt = pathlib.Path(args.text_file).read_text(encoding="utf-8").strip()
+    out_file = pathlib.Path(args.out_mp3)
+    synthesize(txt, out_file, speaker=args.speaker, language_code=args.lang,
+               pace=args.pace, pitch=args.pitch, loudness=args.loudness)
     print(f"Saved: {out_file} ({audio_duration(out_file):.2f}s)")

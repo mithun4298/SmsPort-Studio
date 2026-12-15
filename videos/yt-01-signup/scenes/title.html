@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="scene.css"><style>
+.wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+.logo { height: 150px; }
+.ep { font-size: 30px; font-weight: 800; letter-spacing: .18em; color: #059669; background: #e6f9ef; border: 2px solid #a7f3d0; border-radius: 999px; padding: 10px 30px; }
+h1 { font-size: 96px; line-height: 1.05; font-weight: 800; text-align: center; letter-spacing: -.02em; }
+.sub { font-size: 36px; color: #475569; font-weight: 500; }
+.row { display: flex; gap: 26px; margin-top: 20px; }
+</style></head><body>
+<div class="wrap">
+  <img class="logo fade" id="a" src="assets/logo-wide.png" alt="SMSPort">
+  <div class="ep fade" id="b">EPISODE 1 · GETTING STARTED</div>
+  <h1 class="fade" id="c">Sign up for SMSPort<br>&amp; create your <span class="em">workspace</span></h1>
+  <div class="row">
+    <div class="chip pop" id="d"><span class="ic">📣</span>Send to all customers</div>
+    <div class="chip pop" id="e"><span class="ic">💬</span>Reply from one inbox</div>
+    <div class="chip pop" id="f"><span class="ic">🤖</span>Chatbot when you're busy</div>
+  </div>
+  <div class="sub fade" id="g">From zero, in about 4 minutes</div>
+</div>
+<script>window.show = (id) => document.getElementById(id).classList.add('in');</script>
+</body></html>

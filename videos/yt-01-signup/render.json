@@ -1,0 +1,45 @@
+{
+  "_doc": "Options for tools/render-video.mjs --lang. Words live in narration.<lang>.srt; cue times come from cues.json (written by the recording) so every language reuses the same footage.",
+  "speedUp": {
+    "duringIdle": 1.0,
+    "duringUserAction": 1.0,
+    "duringNetworkWait": 1.0,
+    "minSegmentDuration": 500,
+    "duringNavigation": 1.0
+  },
+  "autoZoom": false,
+  "clickEffect": false,
+  "music": {
+    "path": "brand/audio/music/chillhop/soft-gold-sky.mp3",
+    "volume": 0.2,
+    "duckLevel": 0.15,
+    "fadeOutMs": 4000
+  },
+  "voice": {
+    "en": {
+      "provider": "sarvam",
+      "language_code": "en-IN",
+      "speaker": "aryaman_hi_ads",
+      "pace": 1.0
+    },
+    "hinglish": {
+      "provider": "sarvam",
+      "language_code": "hi-IN",
+      "speaker": "aryaman_hi_ads",
+      "pace": 1.05
+    }
+  },
+  "tts_replace": {
+    "en": {
+      "SMSPort": "S M S Port",
+      "smsport dot in": "S M S Port dot in"
+    },
+    "hinglish": {
+      "SMSPort": "S M S Port"
+    },
+    "hi": {
+      "SMSPort": "S M S Port"
+    }
+  },
+  "tailMs": 4000
+}
