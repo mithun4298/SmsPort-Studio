@@ -42,7 +42,8 @@
         "💬 WhatsApp"
       ],
       "min_duration": 5.0,
-      "tts": "on Instagram and Facebook ads to generate customers. People click your ad."
+      "tts": "on Instagram and Facebook ads to generate customers. People click your ad.",
+      "pace": 1.15
     },
     {
       "id": "chat",
@@ -95,7 +96,8 @@
         "₹6,900",
         "₹11,500"
       ],
-      "tts": "You are busy. Your sales team is occupied. Some messages remain unanswered. Some leads never receive a follow-up. And slowly, your advertising money starts going to waste."
+      "tts": "You are busy. Your sales team is occupied. Some messages remain unanswered. Some leads never receive a follow-up. And slowly, your advertising money starts going to waste.",
+      "pace": 1.15
     },
     {
       "id": "freeze",
@@ -107,12 +109,13 @@
       "title": "[red:The problem isn't always your ads.]",
       "subtitle": "It's your [it:WhatsApp management.]",
       "subtitle_at": 2.2,
-      "tts": "The problem isn't always your marketing. Sometimes, it's your WhatsApp management."
+      "tts": "The problem isn't always your marketing. Sometimes, it's your WhatsApp management.",
+      "pace": 1.05
     },
     {
       "id": "inbox",
       "block": "shared_inbox",
-      "title": "One [em:WhatsApp] platform. [it:Whole team.]",
+      "title": "One [em:WhatsApp] platform.",
       "card_title": "Team Inbox",
       "auto_reply": "Hi Rahul! 👋 Here's our price list & demo link.",
       "chips": [
@@ -121,7 +124,8 @@
         "Team routing"
       ],
       "min_duration": 6.5,
-      "tts": "With SMS Port, you can manage conversations, automate replies, and organise your sales team, through one WhatsApp platform."
+      "tts": "With SMS Port, you can manage conversations, automate replies, and organise your sales team, through one WhatsApp platform.",
+      "pace": 1.15
     },
     {
       "id": "cta",
@@ -132,7 +136,8 @@
       "dm_title": "Free WhatsApp Lead Management Guide",
       "dm_sub": "Sent to your DMs ✓",
       "min_duration": 7.0,
-      "tts": "Stop generating leads just to lose track of them. Comment LEADS, and I'll send you our free WhatsApp Lead Management Guide."
+      "tts": "Stop generating leads just to lose track of them. Comment LEADS, and I'll send you our free WhatsApp Lead Management Guide.",
+      "pace": 1.15
     }
   ]
 }

@@ -59,7 +59,7 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
 
     # cursor glides to the second row's status and clicks (assign)
     t_cur = st + 1.4 + span - 0.5
-    tweens.append(f'tl.fromTo("#sc-{sid} .si-cursor", {{opacity:0, x:520, y:820}}, {{opacity:1, x:700, y:640, duration:0.45, ease:"power2.out"}}, {t_cur:.2f});')
+    tweens.append(f'tl.fromTo("#sc-{sid} .si-cursor", {{opacity:0, x:640, y:1000}}, {{opacity:1, x:860, y:770, duration:0.45, ease:"power2.out"}}, {t_cur:.2f});')
     tweens.append(f'tl.to("#sc-{sid} .si-cursor", {{scale:0.85, duration:0.08, yoyo:true, repeat:1}}, {t_cur + 0.48:.2f});')
     tweens.append(f'tl.to("#sc-{sid} .si-cursor", {{opacity:0, duration:0.2}}, {t_cur + 1.4:.2f});')
     add_sfx(ctx, "click", t_cur + 0.48, vol=0.5)
