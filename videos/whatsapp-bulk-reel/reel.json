@@ -1,0 +1,82 @@
+{
+  "theme": "tech-grid",
+  "music": "activities/2-am-debug-loop.mp3",
+  "music_volume": 0.16,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "hook_phone",
+      "tts": "एक हज़ार लोगों को एक साथ व्हाट्सऐप भेजोगे तो नंबर बैन हो जाएगा?",
+      "title": "1,000 logon ko [red:bulk message?]",
+      "subtitle": "Number [red:ban] ho jayega?",
+      "phone_title": "Broadcast Risk",
+      "chat_msg": "Diwali Offer! 20% OFF Today",
+      "alert_title": "Account Ban Warning!",
+      "alert_sub": "Unofficial tools trigger Meta spam blocks",
+      "toasts": [
+        {"badge": "R", "text": "\"Mera number ban ho gaya!\""},
+        {"badge": "A", "text": "\"Mat bhejo, risky hai!\""}
+      ]
+    },
+    {
+      "id": "myth",
+      "block": "myth_galat",
+      "tts": "गलत! नंबर बल्क मैसेज से नहीं, गलत तरीके से बैन होता है।",
+      "headline": "Galat.",
+      "strike_text": "Bulk Message = Number Ban",
+      "subtitle": "Number [em:bulk se nahi,] [red:galat tarike] se ban hota hai."
+    },
+    {
+      "id": "flow",
+      "block": "flow_diagram",
+      "tts": "सही तरीका है एसएमएस पोर्ट का ऑफिशियल व्हाट्सऐप एपीआई — टेम्पलेट अप्रूव होता है, फिर सेफ डिलीवरी।",
+      "title": "Safe [em:Official API] Flow",
+      "nodes": [
+        {"icon": "🛡️", "title": "Official Meta Business API", "sub": "Zero unofficial tools, 100% compliant"},
+        {"icon": "✅", "title": "Meta Approved Template", "sub": "Pre-verified offer & alert messages"},
+        {"icon": "🚀", "title": "High-Speed Opt-in Delivery", "sub": "Safe broadcast to thousands", "highlight": true}
+      ]
+    },
+    {
+      "id": "compare",
+      "block": "pricing_compare",
+      "tts": "अनऑफिशियल टूल से बैन का खतरा, जबकि एसएमएस पोर्ट पर जीरो बैन रिस्क और फुल ट्रैकिंग!",
+      "title": "Risky Tool vs [em:SMSPort]",
+      "left": {
+        "badge": "UNOFFICIAL",
+        "title": "Bulk Senders",
+        "price": "High Risk",
+        "items": ["Number ban danger", "No analytics", "Zero automation"]
+      },
+      "right": {
+        "badge": "OFFICIAL API",
+        "title": "SMSPort",
+        "price": "Safe & Fast",
+        "items": ["Meta approved", "Live read reports", "24x7 AI chatbot"]
+      }
+    },
+    {
+      "id": "report",
+      "block": "live_dashboard",
+      "tts": "कैंपेन रिपोर्ट में लाइव दिखता है — कितने सेंट हुए, कितने डिलीवर और कितने रीड हुए।",
+      "title": "Live [em:Campaign] Report",
+      "card_title": "Diwali Broadcast",
+      "badge": "Live Sync",
+      "metrics": [
+        {"label": "Messages Sent", "steps": ["0", "500", "1,000"], "pct": "100%"},
+        {"label": "Delivered", "steps": ["0", "490", "986"], "pct": "98%"},
+        {"label": "Read by Customers", "steps": ["0", "410", "842"], "pct": "84%", "color": "blue"}
+      ],
+      "sync_row": {"title": "Diwali Flash Sale", "sub": "0 spam reports · Verified", "badge": "✓ Completed"}
+    },
+    {
+      "id": "cta",
+      "block": "cta_brand",
+      "tts": "तो रिस्क नहीं, स्मार्ट मार्केटिंग चुनें! आज ही एसएमएस पोर्ट डॉट इन पर जुड़ें।",
+      "title": "Risk nahi, [em:Smart Marketing] chuno.",
+      "button": "Start Free Today →",
+      "follow": "✓ Following",
+      "website": "smsport.in"
+    }
+  ]
+}

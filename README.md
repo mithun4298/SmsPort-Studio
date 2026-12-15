@@ -12,11 +12,12 @@ One place to make **9:16 Hindi/Hinglish marketing reels** (`HyperFrames` + `Sarv
 | Folder | What goes here | In git? |
 |---|---|---|
 | `brand/` | Logos, `brand.json`, `fonts/`, `audio/sfx/` (15 CC0 UI SFX), `audio/music/` (166 CC0 tracks via script) | yes (except `music/*.mp3`) |
-| `templates/vextro-reel/` | Primary 9:16 Hinglish motion-UI reel template (Sarvam + CC0 SFX/music + HyperFrames) | yes (`demo/` & `voice/` ignored) |
+| `templates/reel-engine/` | Modular 9:16 engine (`themes/` + `blocks/` + `engine.py`) | yes |
+| `templates/vextro-reel/` | Standalone 9:16 clinic reel example | yes (`demo/` & `voice/` ignored) |
 | `templates/hyperframes-steps/` | 16:9 screenshot-steps tutorial template | yes |
-| `videos/<name>/` | Individual video projects (`clinic-booking-reel`, `smsport-promo-9x16`, `site-tour`) | yes (`demo/`, `voice/`, `test-results/` ignored) |
+| `videos/<name>/` | Video projects (`whatsapp-bulk-reel`, `clinic-booking-reel`, `smsport-promo-9x16`, `site-tour`) | yes (`demo/`, `voice/`, `test-results/` ignored) |
 | `avatars/` | Presenter portraits (optional, CTA only) | yes |
-| `tools/` | `tts_sarvam.py`, `fetch_audio_pack.py`, `tts_hi.py`, `record.mjs`, `render-video.mjs`, `docs-blur.js` | yes |
+| `tools/` | `make_reel.py`, `tts_sarvam.py`, `fetch_audio_pack.py`, `tts_hi.py`, `record.mjs`, `render-video.mjs` | yes |
 | `references/` | Reference reels (gitignored) | no |
 | `screens/` | App screenshots | no |
 | `voices/`, `models/`, `output/` | Generated voices, offline models, rendered `.mp4` files | no |
@@ -43,17 +44,15 @@ winget install --id Gyan.FFmpeg -e
    python tools/fetch_audio_pack.py --music-only
    ```
 
-## Make a 9:16 Marketing Reel (`templates/vextro-reel/`)
+## Make a 9:16 Marketing Reel in 1 Command (`templates/reel-engine/`)
+
+Create a short `videos/<new-name>/reel.json` picking a theme (`mint`, `tech-grid`, `paper-kit`, `dark-neon`), music track, and modular scene blocks (`hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `cta_brand`, `custom`), then run:
 
 ```powershell
-python templates/vextro-reel/make_voice.py          # 1. Generate Sarvam ritu_hi_social clips + timings
-python templates/vextro-reel/build_composition.py   # 2. Build 1080x1920 HyperFrames HTML + GSAP + SFX
-cd templates/vextro-reel/demo
-$env:DO_NOT_TRACK="1"; $env:HYPERFRAMES_NO_TELEMETRY="1"
-npx hyperframes render -o ../../../output/my-reel.mp4
+python tools/make_reel.py videos/whatsapp-bulk-reel/reel.json
 ```
 
-To make a new reel, copy `templates/vextro-reel/` to `videos/<new-name>/`, update the beats in `make_voice.py`, pick a music track from `brand/audio/music/<category>/`, and customize the animated UI scenes in `build_composition.py`.
+Use `--draft` for fast preview renders or `--skip-voice` when tweaking visuals. Details: [CLAUDE.md](CLAUDE.md).
 
 ## Make a 16:9 Tutorial Video (`playwright-recast`)
 

@@ -22,43 +22,32 @@ This file gives Claude Code (or any AI coding assistant) everything needed to cr
 
 ---
 
-## 2. How to Create a New 9:16 Marketing Reel Automatically
+## 2. How to Create a New 9:16 Reel Fast (Low-Token Modular Engine)
 
-When the user asks for a new reel (e.g. *"Make a 9:16 reel for SMSPort Bulk Broadcast / Restaurant / Real Estate"*):
+Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_reel.py`** so you only write a short `reel.json` (~40 lines) instead of full HTML/CSS:
 
 1. **Ensure music library exists locally:**
    If `brand/audio/music/` has no `.mp3` files yet, run:
    ```powershell
    python tools/fetch_audio_pack.py --music-only
    ```
-2. **Copy the template:**
-   Copy `templates/vextro-reel/` to `videos/<reel-name>/`.
-   *(Adjust `STUDIO = ROOT.resolve().parents[1]` if depth matches `videos/<reel-name>/` — both `templates/<name>/` and `videos/<name>/` are 2 levels below repo root.)*
-3. **Write Hindi spoken beats + Hinglish display text in `make_voice.py`:**
-   - Spoken `tts` should be **natural Devanagari Hindi** (with English product terms written phonetically where clearer, e.g. `एसएमएस पोर्ट`, `व्हाट्सऐप एपीआई`) so Sarvam pronounces everything smoothly.
-   - On-screen `display` should be **punchy Hinglish in Latin script**.
-   - Keep each beat short (1.5–4.5s) so visual cuts and SFX sync tightly to `ffprobe` beat durations.
-   - Run `python videos/<reel-name>/make_voice.py` (calls `tools/tts_sarvam.py` using `bulbul:v4-flash`, `speaker="ritu_hi_social"`, trims silence edges, writes `scenes.json`).
-   - *Free fallback if user has no Sarvam key:* `tools/tts_hi.py` (`edge-tts`).
-4. **Design the animated scenes in `build_composition.py`:**
-   - Copy `brand/fonts/PlusJakartaSans.ttf`, `logo-wide.png`, `sp-emblem.png`, `node_modules/hyperframes/dist/vendor/npm/gsap@3.15.0/dist/gsap.min.js`, chosen `brand/audio/music/<cat>/<track>.mp3`, and `brand/audio/sfx/*.mp3` into `demo/assets/`.
-   - Pick a unique background track & fresh UI layout pattern fitting the topic (WhatsApp chat bot flow, broadcast wave, team inbox routing, CRM webhook, pricing comparison, etc.).
-   - Match each SFX `<audio>` `data-duration` to its actual file duration from `brand/audio/manifest.json` (avoids compile warnings).
-5. **Follow HyperFrames v0.10.7 rules strictly:**
-   - Root element: `<div id="root" data-composition-id="main" data-start="0" data-duration="..." data-width="1080" data-height="1920" data-fps="30">`.
-   - Timeline: `const tl = gsap.timeline({ paused: true }); ... window.__timelines["main"] = tl; tl.seek(0);`.
-   - **Only animate HyperFrames-supported GSAP properties:** `opacity`, `x`, `y`, `scale`, `scaleX`, `scaleY`, `rotation`, `width`, `height`, `visibility`. Never use CSS `@keyframes` or GSAP `onUpdate` counters (HyperFrames renders by seeking the GSAP timeline frame-by-frame).
-   - Never apply CSS `transform: translateX(-50%)` on an element that GSAP also animates with `x`/`y`/`scale` (unless GSAP owns `xPercent`), or GSAP will overwrite the centering.
-   - Run `python videos/<reel-name>/build_composition.py`.
-6. **Render with telemetry disabled:**
+2. **Create `videos/<reel-name>/reel.json`:**
+   - Pick a **`theme`** (`templates/reel-engine/themes/`): `mint` (`Vextro`-style), `tech-grid` (`Wabsyin`-style), `paper-kit` (`WA CRM`-style), or `dark-neon`.
+   - Pick a **`music`** track or category folder (e.g. `"chillhop"`, `"activities/2-am-debug-loop.mp3"`, `"funk-soul"`).
+   - Optional **`voice`** override (defaults to `brand/brand.json` `"ritu_hi_social"`, or set `"speaker": "sunny_hi_reels"`, `"shubh_enhi_ads"`, `"ritu_hi_medical"`, etc.).
+   - Assemble **`scenes`** from modular blocks in `templates/reel-engine/blocks/`:
+     - `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `cta_brand`, or `custom` (for one-off bespoke HTML/GSAP scenes).
+   - Use `[em:...]` (brand accent) and `[red:...]` (danger/highlight) inline tags in titles for automatic word-by-word kinetic reveals.
+   - See `videos/whatsapp-bulk-reel/reel.json` for a complete working example.
+3. **Run 1 command to generate cached Sarvam voices + build HTML + render MP4:**
    ```powershell
-   cd videos/<reel-name>/demo
-   $env:DO_NOT_TRACK="1"; $env:HYPERFRAMES_NO_TELEMETRY="1"
-   npx hyperframes render -o ../../../output/<reel-name>.mp4
+   python tools/make_reel.py videos/<reel-name>/reel.json
    ```
-7. **Always visually & audio-verify the output MP4 before finishing:**
-   - Extract 1 frame per scene via `ffmpeg -ss <t> -i output/<reel-name>.mp4 -frames:v 1 ...` and inspect them to confirm zero text overlap, zero clipped cards, and proper logo placement.
-   - Check `ffprobe` resolution (`1080x1920`, `30fps`) and `ffmpeg -af volumedetect` (target mean around `-15` to `-21 dB`, max `< -1 dB`).
+   *(Add `--draft` for fast timing previews, or `--skip-voice` if only tweaking `reel.json` visuals/music; unchanged voice lines are cached by SHA1 hash in `voice/cache.json`.)*
+4. **If adding a brand-new reusable block or theme:**
+   - Add a single small file in `templates/reel-engine/blocks/<name>.py` or `themes/<name>.css` (never bloat one monolith).
+   - Follow HyperFrames v0.10.7 rules: paused GSAP timeline on `window.__timelines["main"]`, only animate `opacity, x, y, scale, scaleX, scaleY, rotation, width, height, visibility` (no CSS `@keyframes` or GSAP `onUpdate`), and avoid CSS `transform: translateX(-50%)` on GSAP-animated elements.
+5. **Quick verification:** Check `ffprobe` (`1080x1920`, `30fps`) and `ffmpeg -af volumedetect`; spot-check 1–2 frames if you created a new `custom` or newly authored block.
 
 ---
 
@@ -66,6 +55,9 @@ When the user asks for a new reel (e.g. *"Make a 9:16 reel for SMSPort Bulk Broa
 
 | What | Path |
 |---|---|
+| Modular 9:16 engine (themes + blocks) | `templates/reel-engine/` |
+| 1-command 9:16 reel builder | `tools/make_reel.py` |
+| Sample `tech-grid` reel spec | `videos/whatsapp-bulk-reel/reel.json` |
 | Brand palette, font, voice & audio defaults | `brand/brand.json` |
 | Audio manifest (166 tracks + 15 SFX metadata) | `brand/audio/manifest.json` |
 | Sarvam TTS helper (`bulbul:v4-flash`) | `tools/tts_sarvam.py` |

@@ -6,6 +6,9 @@ models/
 brand/audio/music/*
 !brand/audio/music/.gitkeep
 tools/__pycache__/
+**/__pycache__/
+videos/*/timings.json
+templates/*/timings.json
 output/*
 !output/.gitkeep
 voices/*
