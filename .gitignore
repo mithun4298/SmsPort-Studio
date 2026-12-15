@@ -28,3 +28,5 @@ templates/*/demo/
 # Never commit keys
 .env
 *.key
+videos/signup-reel/assets/
+videos/signup-reel/capture/frames/

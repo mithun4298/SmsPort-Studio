@@ -87,12 +87,18 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
             tag_html = f'<div class="fb-tag">{html.escape(cfg["tag"])}</div>'
             tweens.append(f'tl.fromTo("#sc-{sid} .fb-tag", {{opacity:0, y:-16, scale:0.9}}, {{opacity:1, y:0, scale:1, duration:0.30, ease:"back.out(1.6)"}}, {st + 0.05:.2f});')
         stmt = kinetic_words(f"{sid}s", cfg.get("title", ""), st + 0.18, 0.22, tweens)
-        chips_html = _render_chips(sid, chips, st + 0.95, tweens, ctx)
+        sub_html = ""
+        if cfg.get("subtitle"):
+            sub_t = st + float(cfg.get("subtitle_at", 1.2))
+            sub_kw = kinetic_words(f"{sid}u", cfg["subtitle"], sub_t, 0.2, tweens)
+            sub_html = f'<div class="fb-statement" style="font-size:58px;">{sub_kw}</div>'
+        chips_html = _render_chips(sid, chips, st + float(cfg.get("chips_at", 0.95)), tweens, ctx)
         add_sfx(ctx, "pop_soft", st + 0.20, vol=0.42)
         inner = f'''    <div class="fb-stage">
       {tag_html}
       <div class="fb-statement">{stmt}</div>
       <div class="fb-sweep"></div>
+      {sub_html}
       {chips_html}
     </div>'''
         tweens.append(f'tl.fromTo("#sc-{sid} .fb-sweep", {{scaleX:0, opacity:0}}, {{scaleX:1, opacity:1, duration:0.55, ease:"power2.out"}}, {st + 0.65:.2f});')

@@ -88,3 +88,30 @@ Example output: `output/live-chat-hyperframes-demo.mp4`.
 - No actions that change a customer's data while capturing.
 - No passwords or API keys typed by the assistant; the person signs in.
 - Production changes (DB, deploy) only with explicit approval.
+
+---
+
+## F. 9:16 reels: real site footage + pre-render checklist
+
+**Real footage.** The cloud can't reach smsport.in, so record on the PC:
+`node videos/signup-reel/capture/capture.mjs` (copy and adapt per page). It uses Chromium's new
+headless mode with a forced 2.5x scale factor for a sharp CDP screencast, writes `assets/<name>.mp4`
+plus a JSON of event times and field boxes, and **never submits forms** (dummy data only).
+Product screenshots with demo data: `https://smsport.in/docs-screenshots/*.webp`.
+
+Blocks for this: `browser_clip` (footage in a browser window, camera zoom per field, cursor, chips,
+`hold_img` so the window never goes black), `screen_tour` (screenshot cuts with Ken Burns, clicks,
+toasts and `patches` to overwrite text), `pain_popups` (red alert slam-ins).
+
+**Preview fast in the cloud:** build with placeholder silent voice, then
+`npx hyperframes snapshot --at 3,12,20 --no-end -o <dir>` in `videos/<name>/demo`.
+
+**Check before every render:**
+- [ ] Captions appear before (or with) the action they describe, never after.
+- [ ] Captions never cover form text or the field being typed.
+- [ ] Data on screenshots matches the typed demo data (same name, email); patch it if not.
+- [ ] Screenshots are cropped to the useful part; nothing important cut at the edges, no big empty areas.
+- [ ] No browser window is ever black or empty (footage shorter than the scene needs `hold_img`).
+- [ ] GSAP `fromTo` whose "from" state is visible (ripples, flashes) uses `immediateRender:false`.
+- [ ] Back-to-back scenes with the same block get a different `mood` (lint enforces this).
+- [ ] Target length agreed up front; English Sarvam at `pace` 1.15–1.2 lands ~45–50 s.
