@@ -149,7 +149,9 @@
       ],
       "tts": "Enter your name, your business workspace name, work email, a password, and your WhatsApp number. Then pick your business category.",
       "pace": 1.08,
-      "hold_img": "assets/signup-filled.png"
+      "hold_img": "assets/signup-filled.png",
+      "mood": "dark",
+      "pitch": 0.0
     },
     {
       "id": "onboard",
@@ -308,7 +310,9 @@
         }
       ],
       "tts": "No messy spreadsheets. No coding. Just AI chatbots, bulk campaigns, Flows, and a shared team inbox, ready to run.",
-      "pace": 1.1
+      "pace": 1.1,
+      "mood": "night",
+      "pitch": 0.05
     },
     {
       "id": "cta",
