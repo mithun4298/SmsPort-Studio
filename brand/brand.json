@@ -23,14 +23,25 @@
   "voice": {
     "provider": "sarvam",
     "model": "bulbul:v4-flash",
-    "speaker": "ritu_mr_insurance",
+    "speaker": "aryaman_hi_ads",
     "language_code": "hi-IN",
     "pace": 1,
-    "speech_sample_rate": 24000
+    "speech_sample_rate": 24000,
+    "auto_dynamics": true,
+    "mood_presets": {
+      "punch": {"pace": 1.08, "pitch": 0.08, "loudness": 1.35},
+      "night": {"pace": 0.92, "pitch": -0.08, "loudness": 1.05}
+    }
   },
   "audio": {
     "music_default": "brand/audio/music/chillhop/soft-gold-sky.mp3",
     "music_volume": 0.16,
+    "auto_duck": true,
+    "music_swell_volume": 0.28,
+    "duck_threshold": 0.018,
+    "duck_ratio": 5.5,
+    "duck_attack_ms": 35,
+    "duck_release_ms": 360,
     "sfx_dir": "brand/audio/sfx",
     "sfx_volume": 0.45
   }

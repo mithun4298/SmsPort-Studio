@@ -2,11 +2,11 @@
 import html
 import re
 
-TOKEN_RE = re.compile(r"\[(red|em|accent):([^\]]+)\]|(\S+)")
+TOKEN_RE = re.compile(r"\[(red|em|accent|it):([^\]]+)\]|(\S+)")
 
 
 def kinetic_words(prefix: str, text: str, start_t: float, step_s: float, tweens: list[str]) -> str:
-    """Turn '[red:calls miss?]' or '[em:SMSPort]' text into staggered GSAP word spans."""
+    """Turn '[red:...]', '[em:...]', or '[it:...]' text into staggered GSAP word spans."""
     spans = []
     idx = 0
     for m in TOKEN_RE.finditer(text):
@@ -46,16 +46,50 @@ def add_sfx(ctx: dict, name: str, when: float, vol: float = 0.45) -> None:
     )
 
 
+def apply_mood(scene_html: str, sid: str, mood: str, st: float, dur: float, tweens: list[str]) -> str:
+    """Attach optional full-screen dark/night/sunburst mood backdrop cleanly to any rendered scene."""
+    if mood not in ("night", "sunburst", "dark"):
+        return scene_html
+    scene_html = scene_html.replace('class="clip scene', f'class="clip scene mood-{mood}', 1)
+    backdrop = '<div class="scene-backdrop">'
+    if mood == "night":
+        stars_pos = ((190, 260, 18), (690, 210, 22), (330, 480, 16), (140, 620, 14), (880, 710, 16))
+        stars_svg = []
+        for idx, (sx, sy, sz) in enumerate(stars_pos, start=1):
+            stars_svg.append(
+                f'<svg id="ns-{sid}-{idx}" class="night-star" style="left:{sx}px;top:{sy}px;width:{sz}px;height:{sz}px;" viewBox="0 0 24 24">'
+                f'<path d="M12 0 L14.5 9.5 L24 12 L14.5 14.5 L12 24 L9.5 14.5 L0 12 L9.5 9.5 Z" fill="#c7d2fe"/></svg>'
+            )
+            tweens.append(f'tl.fromTo("#ns-{sid}-{idx}", {{opacity:0.35, scale:0.7}}, {{opacity:1, scale:1.15, duration:{max(0.4, dur * 0.45):.2f}, ease:"sine.inOut"}}, {st + idx * 0.15:.2f});')
+        backdrop += (
+            '<div class="night-moon">'
+            '<svg viewBox="0 0 120 120" width="120" height="120">'
+            '<path d="M78 14 A46 46 0 1 0 106 82 A36 36 0 1 1 78 14 Z" fill="#c7d2fe"/>'
+            '</svg></div>'
+            + "".join(stars_svg)
+        )
+        tweens.append(f'tl.fromTo("#sc-{sid} .night-moon", {{opacity:0, scale:0.6, rotation:-18}}, {{opacity:0.95, scale:1, rotation:0, duration:0.5, ease:"back.out(1.6)"}}, {st + 0.1:.2f});')
+    elif mood == "sunburst":
+        backdrop += '<div class="sunburst-rays"></div>'
+        tweens.append(f'tl.fromTo("#sc-{sid} .sunburst-rays", {{opacity:0, scale:0.94, rotation:0}}, {{opacity:1, scale:1.08, rotation:14, duration:{max(0.5, dur - 0.1):.2f}, ease:"none"}}, {st:.2f});')
+    backdrop += "</div>\n"
+    return scene_html.replace('data-track-index="1">\n', f'data-track-index="1">\n{backdrop}', 1)
+
+
 def wrap_scene(sid: str, st: float, dur: float, inner_html: str, tweens: list[str], enter: str = "up", extra_cls: str = "") -> str:
-    """Wrap scene body in .clip.scene with clean GSAP enter & exit tweens."""
+    """Wrap scene body in .clip.scene with varied GSAP enter & exit transitions."""
     end = st + dur
     if enter == "right":
-        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, x:50}}, {{opacity:1, x:0, duration:0.26, ease:"power3.out"}}, {st:.2f});')
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, x:90}}, {{opacity:1, x:0, duration:0.32, ease:"power3.out"}}, {st:.2f});')
+    elif enter == "left":
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, x:-90}}, {{opacity:1, x:0, duration:0.32, ease:"power3.out"}}, {st:.2f});')
+    elif enter == "drop":
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, y:-70, scale:1.04}}, {{opacity:1, y:0, scale:1, duration:0.34, ease:"back.out(1.3)"}}, {st:.2f});')
     elif enter == "zoom":
-        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, scale:1.05}}, {{opacity:1, scale:1, duration:0.26, ease:"power3.out"}}, {st:.2f});')
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, scale:1.10}}, {{opacity:1, scale:1, duration:0.30, ease:"power3.out"}}, {st:.2f});')
     else:
-        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, y:20}}, {{opacity:1, y:0, duration:0.25, ease:"power3.out"}}, {st:.2f});')
-    tweens.append(f'tl.to("#sc-{sid}", {{opacity:0, scale:0.97, duration:0.18}}, {end - 0.18:.2f});')
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, y:56}}, {{opacity:1, y:0, duration:0.30, ease:"power3.out"}}, {st:.2f});')
+    tweens.append(f'tl.to("#sc-{sid}", {{opacity:0, scale:0.96, duration:0.18}}, {end - 0.18:.2f});')
 
     cls = f"clip scene {extra_cls}".strip()
     return (

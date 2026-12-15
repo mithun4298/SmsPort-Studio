@@ -32,22 +32,26 @@ Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_ree
    python tools/fetch_audio_pack.py --music-only
    ```
 2. **Create `videos/<reel-name>/reel.json`:**
-   - Pick a **`theme`** (`templates/reel-engine/themes/`): `mint` (`Vextro`-style), `tech-grid` (`Wabsyin`-style), `paper-kit` (`WA CRM`-style), or `dark-neon`.
-   - Pick a **`music`** track or category folder (e.g. `"chillhop"`, `"activities/2-am-debug-loop.mp3"`, `"funk-soul"`).
-   - Optional **`voice`** override (defaults to `brand/brand.json` `"ritu_mr_insurance"`, or set `"speaker": "ritu_hi_social"`, `"sunny_hi_reels"`, `"shubh_enhi_ads"`, `"ritu_hi_medical"`, etc.).
+   - Start from **`templates/reel-engine/presets/wabsyin-story.json`** for high-retention storytelling arcs (Hook Chat → Night Contrast → System Beat → AI Orb → Proof Card → Sunburst Twist → Payoff → Action CTA).
+   - Pick a **`theme`** (`templates/reel-engine/themes/`): `tech-grid` (`Wabsyin`-style), `mint` (`Vextro`-style), `paper-kit` (`WA CRM`-style), or `dark-neon`.
+   - Use **at least 1 dark pattern interrupt** (`"mood": "night"` or `"mood": "sunburst"`) in every 5+ scene reel (`tools/reel_lint.py` enforces this automatically).
+   - Pick a **`music`** track or category folder (e.g. `"hybrid/cassette-pastel-nights.mp3"`, `"chillhop"`, `"activities/2-am-debug-loop.mp3"`).
+   - **Global Audio Dynamics (Automatic):** `make_reel.py` automatically modulates voice energy per scene (`auto_dynamics` in `brand/brand.json` — faster/brighter `pace=1.08, pitch=0.08` on hooks/twists/CTAs, calmer/deeper `pace=0.92, pitch=-0.08` on `night`/`dark` scenes; override any scene directly via `pace`, `pitch`, `loudness`, or `speaker`) and applies FFmpeg `sidechaincompress` music auto-ducking (`auto_duck: true`, music ducks cleanly under voice/SFX and swells in pauses and outro).
+   - Optional **`voice`** override (defaults to `brand/brand.json` `"aryaman_hi_ads"`).
    - Assemble **`scenes`** from modular blocks in `templates/reel-engine/blocks/`:
-     - `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `cta_brand`, or `custom` (for one-off bespoke HTML/GSAP scenes).
-   - Use `[em:...]` (brand accent) and `[red:...]` (danger/highlight) inline tags in titles for automatic word-by-word kinetic reveals.
-   - See `videos/whatsapp-bulk-reel/reel.json` for a complete working example.
-3. **Run 1 command to generate cached Sarvam voices + build HTML + render MP4:**
+     - **Wabsyin storytelling blocks (preferred):** `wa_chat_phone`, `focus_beat` (`statement`, `orb`, `proof_card`, `bulb`), `twist_banner`, `cta_actions`
+     - **SaaS/feature blocks:** `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `wabsyin_scan`, `cta_brand`, or `custom`.
+   - Use `[em:...]` (brand accent), `[red:...]` (danger), and **`[it:...]`** (`Playfair Display` serif-italic editorial contrast) inline tags in titles/captions.
+   - Keep **1 concept per beat** (max 3 items on card blocks; zero walls of text).
+3. **Run 1 command to lint + generate cached Sarvam voices + build HTML + render + verify MP4:**
    ```powershell
    python tools/make_reel.py videos/<reel-name>/reel.json
    ```
-   *(Add `--draft` for fast timing previews, or `--skip-voice` if only tweaking `reel.json` visuals/music; unchanged voice lines are cached by SHA1 hash in `voice/cache.json`.)*
+   *(Add `--draft` for fast timing previews, or `--skip-voice` if only tweaking `reel.json` visuals/music; unchanged voice lines are cached by SHA1 hash in `voice/cache.json`. `tools/reel_lint.py` automatically verifies pre-render diversity and post-render `1080x1920`, loudness, and contrast scene cuts.)*
 4. **If adding a brand-new reusable block or theme:**
    - Add a single small file in `templates/reel-engine/blocks/<name>.py` or `themes/<name>.css` (never bloat one monolith).
    - Follow HyperFrames v0.10.7 rules: paused GSAP timeline on `window.__timelines["main"]`, only animate `opacity, x, y, scale, scaleX, scaleY, rotation, width, height, visibility` (no CSS `@keyframes` or GSAP `onUpdate`), and avoid CSS `transform: translateX(-50%)` on GSAP-animated elements.
-5. **Quick verification:** Check `ffprobe` (`1080x1920`, `30fps`) and `ffmpeg -af volumedetect`; spot-check 1–2 frames if you created a new `custom` or newly authored block.
+5. **Mandatory Post-Render Verification:** Extract 6+ scene frames via `ffmpeg` and visually confirm: zero half-empty phones, crisp serif-italic highlights, dark/sunburst contrast cuts working, zero clipped elements, and clear top SMSPort pill.
 
 ---
 

@@ -1,0 +1,19 @@
+{
+  "preset_name": "wabsyin-story",
+  "description": "High-retention 9:16 Hinglish SaaS storytelling arc matching the Wabsyin benchmark: WA chat hook -> dark 3:00 AM interrupt -> system beat -> AI orb -> single proof card -> sunburst TWIST -> payoff -> Save/Share/Follow CTA.",
+  "theme": "tech-grid",
+  "music": "hybrid/cassette-pastel-nights.mp3",
+  "music_volume": 0.14,
+  "auto_voice_dynamics": true,
+  "auto_duck": true,
+  "required_beats": [
+    {"role": "hook_chat", "block": "wa_chat_phone", "mood": ""},
+    {"role": "night_interrupt", "block": "wa_chat_phone", "mood": "night"},
+    {"role": "system_reveal", "block": "focus_beat", "style": "statement", "mood": ""},
+    {"role": "ai_brain", "block": "focus_beat", "style": "orb", "mood": ""},
+    {"role": "single_proof", "block": "focus_beat", "style": "proof_card", "mood": ""},
+    {"role": "twist_interrupt", "block": "twist_banner", "mood": "sunburst"},
+    {"role": "twist_payoff", "block": "list_cards", "mood": ""},
+    {"role": "action_cta", "block": "cta_actions", "mood": ""}
+  ]
+}

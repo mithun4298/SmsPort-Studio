@@ -1,0 +1,90 @@
+{
+  "theme": "emerald-kinetic",
+  "music": "funk-soul/cassette-basement-bounce.mp3",
+  "music_volume": 0.16,
+  "music_swell_volume": 0.28,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "lead_drain_hook",
+      "title": "Ad pe paise lagaye... par [red:5 minute] late?",
+      "subtitle": "Aapke [it:slow reply] se customer gaya!",
+      "gauge_label": "Lead Conversion Chance",
+      "clock_steps": ["⏱ 00:05", "⏱ 05:00", "⏱ 2 HRS"],
+      "leads": [
+        {"badge": "R", "name": "Rahul · Price?", "query": "Meta Ad Lead · 00:05 ago", "wait": "Waiting...", "lost": "Lost ✕"},
+        {"badge": "P", "name": "Priya · Demo?", "query": "Website Form · 12m ago", "wait": "No Reply", "lost": "Competitor ✕"},
+        {"badge": "A", "name": "Amit · Slot?", "query": "Instagram DM · 2h ago", "wait": "Pending", "lost": "Cold Lead ✕"}
+      ],
+      "tts": "ऐड पे हज़ारों लगाए, पर पाँच मिनट लेट रिप्लाई में कस्टमर सीधा कॉम्पिटिटर के पास गया!"
+    },
+    {
+      "id": "stat",
+      "block": "kinetic_stat",
+      "mood": "dark",
+      "tag": "SPEED WINS DEALS",
+      "stat": "78%",
+      "percent": 78,
+      "title": "Log usse kharidte hain jo [it:sabse pehle] reply de.",
+      "tts": "Asli sach yeh hai — seventy eight percent log usse kharidte hain jo sabse pehle reply karta hai."
+    },
+    {
+      "id": "drip",
+      "block": "drip_timeline",
+      "title": "SMSPort [em:Auto-Drip] 0s mein start!",
+      "trigger": "⚡ New Ad / Website Lead",
+      "steps": [
+        {"time": "0 Sec", "title": "Instant Brochure + Price", "sub": "Seedha WhatsApp pe welcome card"},
+        {"time": "+2 Hrs", "title": "Smart Follow-Up Nudge", "sub": "Agar reply na aaye to auto reminder"},
+        {"time": "+24 Hrs", "title": "Limited Slot / Offer Alert", "sub": "Thande leads wapas warm hote hain"}
+      ],
+      "tts": "SMSPort ka auto drip zero second mein lead ko brochure bhejta hai, aur bina kisi staff ke smart follow up bhi karta hai."
+    },
+    {
+      "id": "tap",
+      "block": "whatsapp_flow",
+      "title": "[it:1-Tap] mein customer booked!",
+      "bot_name": "SMSPort Funnel",
+      "bot_badge": "Live 24×7",
+      "user_msg": "Price aur kal ka demo milega?",
+      "slots": ["Catalogue", "Book Demo", "Call Back"],
+      "active_idx": 1,
+      "confirm_title": "✅ Demo Confirmed · Kal 4:00 PM",
+      "confirm_sub": "CRM mein lead + reminder auto-saved",
+      "tts": "Customer chat mein bas ek tap karta hai, aur uska demo slot apne aap confirm ho jaata hai."
+    },
+    {
+      "id": "twist",
+      "block": "twist_banner",
+      "mood": "sunburst",
+      "word": "RECOVERY",
+      "subtitle": "Purane [it:dead leads] bhi wapas order dete hain!",
+      "tts": "Aur sabse bada game changer — aapke purane dead leads bhi ek broadcast se wapas jaag jaate hain."
+    },
+    {
+      "id": "results",
+      "block": "live_dashboard",
+      "title": "Seedha [em:3x Zyada] Conversion",
+      "card_title": "Lead Recovery Report",
+      "badge": "+3x ROI",
+      "metrics": [
+        {"label": "First Reply Speed", "steps": ["30s", "5s", "1.5s"], "pct": "95%"},
+        {"label": "Auto Follow-Up Rate", "steps": ["20%", "65%", "100%"], "pct": "100%", "color": "blue"},
+        {"label": "Dead Leads Recovered", "steps": ["+5%", "+21%", "+42%"], "pct": "84%"}
+      ],
+      "sync_row": {"title": "Auto-Recovery Engine Active", "sub": "Zero missed follow-ups · Official API", "badge": "✓ Live"},
+      "tts": "Result? Ek point paanch second reply, hundred percent follow up, aur dead leads se bhi naye orders!"
+    },
+    {
+      "id": "cta",
+      "block": "cta_actions",
+      "actions": [
+        {"icon": "go", "label": "Start Free Demo"},
+        {"icon": "save", "label": "Save This Reel"},
+        {"icon": "share", "label": "Share With Team"}
+      ],
+      "title": "Ab ek bhi [it:paid lead] waste mat hone do!",
+      "tts": "Ab ek bhi paid lead waste mat hone do! Is reel ko save karo aur smsport dot in par apna free demo start karo."
+    }
+  ]
+}

@@ -24,4 +24,4 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
     <div class="ind-grid">
 {"".join(tiles_html)}
     </div>'''
-    return wrap_scene(sid, st, dur, inner, tweens, enter="up")
+    return wrap_scene(sid, st, dur, inner, tweens, enter=cfg.get("enter", "right"))

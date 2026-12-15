@@ -10,7 +10,7 @@ import subprocess
 import sys
 from sarvamai import SarvamAI
 
-DEFAULT_SPEAKER = "ritu_mr_insurance"
+DEFAULT_SPEAKER = "aryaman_hi_ads"
 DEFAULT_MODEL = "bulbul:v4-flash"
 FFMPEG = shutil.which("ffmpeg") or str(
     pathlib.Path.home() / "AppData/Local/Microsoft/WinGet/Links/ffmpeg.exe"

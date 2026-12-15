@@ -1,0 +1,110 @@
+{
+  "theme": "tech-grid",
+  "music": "hybrid/cassette-pastel-nights.mp3",
+  "music_volume": 0.14,
+  "music_swell_volume": 0.28,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "wa_chat_phone",
+      "enter": "up",
+      "top_kicker": "RUKO!",
+      "contact": "SMSPort Clinic",
+      "initials": "SC",
+      "status": "online",
+      "messages": [
+        {"from": "out", "text": "Hi, kal subah doctor slot mil jayega?", "time": "3:02"},
+        {"from": "in", "text": "Haan, kal 10:30 AM confirmed! Token #14.", "time": "3:02"}
+      ],
+      "bottom_caption": "Ye reply kisi [it:insaan] ne nahi bheja",
+      "tts": "रुको! ये व्हाट्सएप रिप्लाई किसी इंसान ने नहीं भेजा।"
+    },
+    {
+      "id": "night",
+      "block": "wa_chat_phone",
+      "mood": "night",
+      "enter": "drop",
+      "hero_time": "3:00 AM",
+      "contact": "SMSPort Desk",
+      "initials": "SP",
+      "status": "online",
+      "messages": [
+        {"from": "out", "text": "Mera order aur payment status kya hai?", "time": "3:00"},
+        {"from": "in", "text": "Order shipped! Tracking link bhej diya hai.", "time": "3:00"}
+      ],
+      "bottom_caption": "Raat ke [it:teen baje] bhi 2-second reply",
+      "tts": "रात के तीन बजे जब पूरी टीम सो रही थी, तब भी कस्टमर को दो सेकंड में रिप्लाई मिला।"
+    },
+    {
+      "id": "system",
+      "block": "focus_beat",
+      "style": "statement",
+      "enter": "right",
+      "tag": "INSIDE SMSPORT",
+      "title": "Iska [it:system] sunke aap [it:hairaan] reh jaoge.",
+      "chips": ["Official Meta API", "24×7 AI Brain", "Zero Human Delay"],
+      "tts": "एसएमएसपोर्ट का एआई सिस्टम सुनकर आप सच में हैरान रह जाओगे।"
+    },
+    {
+      "id": "scan",
+      "block": "wabsyin_scan",
+      "enter": "left",
+      "title": "AI [em:samajhta] hai & data check karta hai",
+      "intent": "✓ Intent Detected: Order & Slot",
+      "cards": [
+        {"icon": "📦", "title": "Order Status", "value": "Out for delivery · Today"},
+        {"icon": "💳", "title": "Payment Link", "value": "₹12,450 · Instant UPI Ready"},
+        {"icon": "📅", "title": "Next Available Slot", "value": "Tomorrow 10:30 AM Free"}
+      ],
+      "tts": "जैसे ही मैसेज आता है, एआई तुरंत कस्टमर का इंटेंट, ऑर्डर और स्लॉट चेक करता है।"
+    },
+    {
+      "id": "orb",
+      "block": "focus_beat",
+      "style": "orb",
+      "enter": "zoom",
+      "tag": "NON-STOP ENGINE",
+      "title": "[it:SMSPort AI] har chat handle karta hai",
+      "chips": ["1,000+ Chats", "1.4s Avg Reply", "97% Accuracy"],
+      "tts": "एक साथ हज़ारों चैट्स, वो भी एक पॉइंट चार सेकंड में — बिना किसी स्टाफ के।"
+    },
+    {
+      "id": "twist",
+      "block": "twist_banner",
+      "mood": "sunburst",
+      "enter": "zoom",
+      "kicker": "SABSE BADA",
+      "word": "TWIST",
+      "subtitle": "Ye sirf bade brands ke liye [it:nahi] hai!",
+      "tts": "पर सबसे बड़ा ट्विस्ट अभी बाकी है — ये सिर्फ बड़े ब्रांड्स के लिए नहीं है!"
+    },
+    {
+      "id": "industries",
+      "block": "industry_grid",
+      "enter": "right",
+      "title": "Har [it:business] ke liye 24×7 AI",
+      "tiles": [
+        {"icon": "🏥", "label": "Clinics & Doctors", "hot": true},
+        {"icon": "🛍️", "label": "Dukaan & Retail"},
+        {"icon": "🎓", "label": "Coaching & Institutes"},
+        {"icon": "🏠", "label": "Real Estate"},
+        {"icon": "🍔", "label": "Cafe & Hotels"},
+        {"icon": "✨", "label": "Any Local Business"}
+      ],
+      "tts": "चाहे क्लिनिक हो, रिटेल दुकान, कोचिंग या रियल एस्टेट — आपका व्हाट्सएप चौबीस घंटे काम करता है।"
+    },
+    {
+      "id": "cta",
+      "block": "cta_actions",
+      "enter": "up",
+      "top_title": "[it:Kaam ki baat] lagi?",
+      "actions": [
+        {"icon": "save", "label": "Save"},
+        {"icon": "share", "label": "Share"},
+        {"icon": "follow", "label": "Follow"}
+      ],
+      "title": "Apne [it:business] wale dost ko bhejiye.",
+      "tts": "काम की बात लगी? इस रील को सेव करो, अपने बिज़नेस वाले दोस्त को शेयर करो, और एसएमएसपोर्ट डॉट इन पर फ्री डेमो शुरू करो।"
+    }
+  ]
+}

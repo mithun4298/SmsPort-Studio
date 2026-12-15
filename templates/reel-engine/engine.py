@@ -35,7 +35,7 @@ def resolve_music(spec_music: str | None, brand: dict) -> pathlib.Path:
     raise FileNotFoundError(f"Music not found: {spec_music}")
 
 
-def build(reel_json_path: pathlib.Path) -> pathlib.Path:
+def build(reel_json_path: pathlib.Path, include_music: bool = True) -> pathlib.Path:
     reel_json_path = reel_json_path.resolve()
     video_dir = reel_json_path.parent
     spec = json.loads(reel_json_path.read_text(encoding="utf-8"))
@@ -63,6 +63,9 @@ def build(reel_json_path: pathlib.Path) -> pathlib.Path:
         old_m.unlink()
 
     shutil.copy(STUDIO / brand["fonts"]["file"], assets / "fonts" / "PlusJakartaSans.ttf")
+    serif_font = STUDIO / "brand" / "fonts" / "PlayfairDisplay-Italic.ttf"
+    if serif_font.exists():
+        shutil.copy(serif_font, assets / "fonts" / "PlayfairDisplay-Italic.ttf")
     shutil.copy(STUDIO / "brand" / "Glossy Green and Blue SMSPort Logo.png", assets / "logo-wide.png")
     logo_clean = STUDIO / "videos" / "smsport-promo-9x16" / "demo" / "assets" / "logo-wide.png"
     if logo_clean.exists():
@@ -91,12 +94,15 @@ def build(reel_json_path: pathlib.Path) -> pathlib.Path:
         "video_dir": str(video_dir),
     }
 
-    for sc in spec["scenes"]:
+    for idx, sc in enumerate(spec["scenes"]):
         sid = sc["id"]
         vinfo = timings[sid]
         shutil.copy(video_dir / vinfo["audio"], demo / vinfo["audio"])
         vo_dur = float(vinfo["duration"])
-        pad_after = float(sc.get("pad_after", 0.35 if sc is spec["scenes"][-1] else GAP))
+        is_last = idx == len(spec["scenes"]) - 1
+        has_mood = sc.get("mood") in ("night", "sunburst", "dark")
+        default_pad = 0.65 if is_last else (0.38 if has_mood else GAP)
+        pad_after = float(sc.get("pad_after", default_pad))
         sc_dur = round(max(float(sc.get("min_duration", 0)), vo_dur + pad_after), 2)
 
         audio_html.append(
@@ -105,17 +111,21 @@ def build(reel_json_path: pathlib.Path) -> pathlib.Path:
         )
 
         block_mod = importlib.import_module(f"blocks.{sc['block']}")
-        scenes_html.append(block_mod.render(sid, sc, round(t, 2), sc_dur, ctx))
+        rendered = block_mod.render(sid, sc, round(t, 2), sc_dur, ctx)
+        from helpers import apply_mood
+        rendered = apply_mood(rendered, sid, sc.get("mood", ""), round(t, 2), sc_dur, tweens)
+        scenes_html.append(rendered)
         t += sc_dur
 
     total = round(t + 0.35, 2)
     music_vol = float(spec.get("music_volume", brand["audio"]["music_volume"]))
-    music_track = (
-        f'<audio id="bg-music" src="assets/music/{music_src.name}" data-start="0.00" '
-        f'data-duration="{total:.2f}" data-volume="{music_vol}" '
-        f'data-fade-in="0.3" data-fade-out="1.4" data-track-index="0"></audio>'
-    )
-    audio_html.insert(0, music_track)
+    if include_music:
+        music_track = (
+            f'<audio id="bg-music" src="assets/music/{music_src.name}" data-start="0.00" '
+            f'data-duration="{total:.2f}" data-volume="{music_vol}" '
+            f'data-fade-in="0.3" data-fade-out="1.4" data-track-index="0"></audio>'
+        )
+        audio_html.insert(0, music_track)
 
     # Global background drift
     tweens.insert(0, f'tl.to("#bg-ring", {{scale:0.92, opacity:0.35, duration:{total / 2:.2f}, ease:"sine.inOut"}}, {total / 2:.2f});')

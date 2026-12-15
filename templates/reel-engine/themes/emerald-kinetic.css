@@ -1,0 +1,19 @@
+:root {
+  --bg: linear-gradient(170deg, #ecfdf5 0%, #f8fafc 45%, #e0f2fe 100%);
+  --ink: #06281e;
+  --muted: #3f5c53;
+  --em: #059669;
+  --emerald: #10b981;
+  --blue: #0284c7;
+  --red: #f43f5e;
+  --card: #ffffff;
+  --card-soft: #f0fdf9;
+  --card-border: #a7f3d0;
+  --pill-bg: #ffffff;
+  --pill-border: rgba(5, 150, 105, 0.22);
+  --shadow: 0 26px 64px rgba(5, 150, 105, 0.14);
+  --orb-a: #6ee7b7;
+  --orb-b: #7dd3fc;
+  --ring: rgba(16, 185, 129, 0.16);
+  --grid-overlay: radial-gradient(rgba(5, 150, 105, 0.12) 1.5px, transparent 1.5px);
+}
