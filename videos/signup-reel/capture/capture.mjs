@@ -34,7 +34,8 @@ const DUMMY = {
 };
 
 const VW = 430, VH = 932, DPR = 2.5;
-const browser = await chromium.launch();
+// Headed: headless Chromium sends screencast frames at 1x CSS size; headed sends full device pixels.
+const browser = await chromium.launch({ headless: process.env.HEADLESS === '1', args: ['--window-size=600,1100'] });
 const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR });
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
@@ -155,4 +156,6 @@ if (ff.status !== 0) throw new Error('ffmpeg failed');
 
 fs.writeFileSync(path.join(OUT, 'signup.json'), JSON.stringify({ viewport: { w: VW, h: VH, dpr: DPR }, duration: endT, events, boxes, dummy: { ...DUMMY, password: '••••••••' } }, null, 2));
 fs.rmSync(FRAMES, { recursive: true, force: true });
+const probe = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', mp4]);
+console.log('video size', String(probe.stdout).trim());
 console.log(`OK: ${frames.length} frames, ${endT.toFixed(2)}s -> ${mp4}`);
