@@ -1,5 +1,8 @@
 # SMSPort Studio Python tools
-edge-tts==7.4.2      # Hindi voice (tools/tts_hi.py)
+sarvamai==0.1.50     # Primary Indian TTS + LLM (tools/tts_sarvam.py)
+httpx>=0.28.0        # Sarvam streaming HTTP client
+edge-tts==7.4.2      # Free fallback Hindi voice (tools/tts_hi.py)
+numpy                # Cutouts & audio processing (prepare_assets.py)
 # Optional: free offline voice test (tools/kokoro_samples.py)
 kokoro-onnx==0.4.7
 soundfile
