@@ -82,7 +82,44 @@ Example output: `output/live-chat-hyperframes-demo.mp4`.
 
 ---
 
-## E. Safety rules (always)
+## E. 9:16 reel: before-render checklist (lessons from signup-reel)
+
+Run through this before `python tools/make_reel.py`. Each item cost a full
+re-render round on signup-reel; catching it in `reel.json` costs nothing.
+
+**Script and length**
+- [ ] Agree the voice script first. Wording changes after a render mean new voice
+      clips and another round.
+- [ ] Set `"target_seconds"` in `reel.json`; lint warns if the voice lines are too long
+      (estimate: ~2.4 words/sec at pace 1.0).
+- [ ] Only visuals changed? Render with `--skip-voice`. Checking timing? Use `--draft`.
+
+**Scene order**
+- [ ] No two scenes back-to-back with the same `block` + `mood` (lint blocks this).
+      Two footage scenes in a row: give the second `"mood": "dark"` or `"night"`.
+
+**Captions on footage (`browser_clip`, `screen_tour`)**
+- [ ] A caption shows *before* the action it names (`chip_lead`), never after.
+- [ ] It disappears when the screen changes (e.g. "Tap Get Started" gone once the form opens).
+- [ ] It never sits on top of form fields or paragraph text; set `chips_y` to empty space.
+
+**Demo data consistency**
+- [ ] Every screenshot shows the same demo person as the typed footage
+      (same name, email, phone, business category). Edit or re-capture mismatched shots.
+- [ ] Only fake data (see F). Check each still by eye before committing assets.
+
+**Screenshot crops**
+- [ ] Crop to the part that matters; nothing important cut at the left/right edge
+      (node titles, chat bubbles, headings).
+- [ ] No large empty areas (blank cards, empty chat wallpaper); zoom in instead.
+
+**After render**
+- [ ] Extract a frame every ~4–5 s plus the last second and check each by eye
+      (CLAUDE.md §2.5). Watch footage scenes at full speed for freezes.
+
+---
+
+## F. Safety rules (always)
 
 - Customer data never appears unblurred in docs or videos.
 - No actions that change a customer's data while capturing.

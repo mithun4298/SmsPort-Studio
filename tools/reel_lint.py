@@ -56,6 +56,21 @@ def lint_spec(reel_path: pathlib.Path, allow_flat: bool = False) -> list[str]:
         if len(items) > 3:
             errors.append(f"Scene '{sid}' has {len(items)} cards/items (max 3 per scene to avoid text walls).")
 
+    # 2. Length estimate before any voice is generated (~2.4 spoken words/sec at pace 1.0,
+    #    plus ~0.5 s per scene for transitions; calibrated on signup-reel v2).
+    est = sum(
+        len(str(sc.get("tts", "")).split()) / (2.4 * float(sc.get("pace") or 1.0)) + 0.5
+        for sc in scenes
+    )
+    target = spec.get("target_seconds")
+    if target and est > float(target) * 1.05:
+        warnings.append(
+            f"Estimated length ~{est:.0f}s is over target_seconds={target}. "
+            "Trim voice lines now (re-rendering for length costs a full round)."
+        )
+    elif not target and est > 60:
+        warnings.append(f"Estimated length ~{est:.0f}s (over 60s). Keep reels short; trim voice lines.")
+
     if errors:
         raise ValueError("Reel creative lint FAILED:\n  - " + "\n  - ".join(errors))
     return warnings
