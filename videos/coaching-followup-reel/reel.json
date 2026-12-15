@@ -1,0 +1,165 @@
+{
+  "theme": "emerald-kinetic",
+  "music": "chillhop",
+  "music_volume": 0.15,
+  "music_swell_volume": 0.26,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "lead_drain_hook",
+      "title": "200 enquiries aayi... admission sirf [red:20]?",
+      "subtitle": "Baaki [it:180] kahan gaye?",
+      "gauge_label": "Enquiry → Admission",
+      "clock_steps": [
+        "⏱ Day 1",
+        "⏱ Day 3",
+        "⏱ Day 7"
+      ],
+      "leads": [
+        {
+          "badge": "R",
+          "name": "Riya's Papa · Fees?",
+          "query": "NEET Batch · WhatsApp",
+          "wait": "Waiting...",
+          "lost": "Lost ✕"
+        },
+        {
+          "badge": "A",
+          "name": "Aman · Demo class?",
+          "query": "JEE Batch · Insta DM",
+          "wait": "No Reply",
+          "lost": "Competitor ✕"
+        },
+        {
+          "badge": "S",
+          "name": "Sneha · Timing?",
+          "query": "Class 10 · Walk-in",
+          "wait": "Pending",
+          "lost": "Gone ✕"
+        }
+      ],
+      "tts": "शर्मा सर के पास दो सौ एन्क्वायरीज़ आईं… एडमिशन हुए सिर्फ़ बीस। बाकी एक सौ अस्सी कहाँ गए?",
+      "pace": 1.2
+    },
+    {
+      "id": "chat",
+      "block": "wa_chat_phone",
+      "mood": "night",
+      "top_kicker": "3 din, zero follow-up",
+      "contact": "Riya's Papa",
+      "initials": "RP",
+      "status": "last seen today",
+      "messages": [
+        {
+          "from": "in",
+          "text": "Sir, NEET batch ki fees aur timing?",
+          "time": "Mon 7:12 PM"
+        },
+        {
+          "from": "in",
+          "text": "Sir? Koi reply?",
+          "time": "Wed 9:40 AM"
+        },
+        {
+          "from": "in",
+          "text": "Humne dusra coaching join kar liya.",
+          "time": "Thu 6:05 PM"
+        }
+      ],
+      "bottom_caption": "Student chala gaya [red:competitor] ke paas.",
+      "tts": "पेरेंट ने पूछा, स्टाफ़ बिज़ी था, फ़ॉलो-अप भूल गए… और स्टूडेंट चला गया कॉम्पिटिटर के पास।",
+      "pace": 1.06
+    },
+    {
+      "id": "auto",
+      "block": "drip_timeline",
+      "title": "[em:SMSPort] = Har enquiry ka [it:turant] reply",
+      "trigger": "⚡ New Enquiry · Parent / Student",
+      "steps": [
+        {
+          "time": "0 Sec",
+          "title": "Instant WhatsApp Reply",
+          "sub": "Fees, batch timing aur brochure turant"
+        },
+        {
+          "time": "+1 Day",
+          "title": "Auto Follow-Up Reminder",
+          "sub": "\"Demo class kal 5 baje\" ✓"
+        },
+        {
+          "time": "Due Date",
+          "title": "Fee Due Alert",
+          "sub": "Parents ko auto reminder, zero chasing"
+        }
+      ],
+      "tts": "एसएमएस पोर्ट के साथ हर एन्क्वायरी को तुरंत व्हाट्सऐप रिप्लाई, ऑटो फ़ॉलो-अप रिमाइंडर्स, और फ़ीस ड्यू अलर्ट्स।",
+      "pace": 1.16
+    },
+    {
+      "id": "growth",
+      "block": "live_dashboard",
+      "title": "Wahi enquiries, [em:zyada admissions]",
+      "card_title": "Admission Report · This Month",
+      "badge": "Revenue ↑",
+      "metrics": [
+        {
+          "label": "Enquiries Replied",
+          "steps": [
+            "40%",
+            "85%",
+            "100%"
+          ],
+          "pct": "100%"
+        },
+        {
+          "label": "Follow-Ups Sent",
+          "steps": [
+            "0",
+            "320",
+            "600"
+          ],
+          "pct": "100%",
+          "color": "blue"
+        },
+        {
+          "label": "Seats Filled",
+          "steps": [
+            "20",
+            "38",
+            "52"
+          ],
+          "pct": "78%"
+        }
+      ],
+      "sync_row": {
+        "title": "Zero leads missed",
+        "sub": "Koi parent ignore nahi · Official API",
+        "badge": "✓ Live"
+      },
+      "tts": "कोई लीड मिस नहीं, कोई पेरेंट इग्नोर नहीं। वही एन्क्वायरीज़, ज़्यादा एडमिशन्स, ज़्यादा रेवेन्यू।",
+      "pace": 1.16
+    },
+    {
+      "id": "cta",
+      "block": "cta_actions",
+      "top_title": "Follow-up mein [red:peeche] mat raho.",
+      "actions": [
+        {
+          "icon": "go",
+          "label": "Try SMSPort Today"
+        },
+        {
+          "icon": "save",
+          "label": "Save This Reel"
+        },
+        {
+          "icon": "share",
+          "label": "Link in Bio"
+        }
+      ],
+      "title": "Aaj hi [em:SMSPort] try karo!",
+      "tts": "अपनी कोचिंग को फ़ॉलो-अप में पीछे मत रहने दो। आज ही एसएमएस पोर्ट ट्राई करो, लिंक बायो में!",
+      "pace": 1.2
+    }
+  ]
+}
