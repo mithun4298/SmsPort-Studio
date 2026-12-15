@@ -70,7 +70,8 @@ def render(sid: str, cfg: dict, st: float, dur: float, ctx: dict) -> str:
     marks = sorted({1, max(2, n // 4), n // 2, (3 * n) // 4, n})
     badge = []
     for j, c in enumerate(marks):
-        badge.append(f'<i class="nsb{j}">{c}</i>')
+        label = cfg.get("badge_final") if (j == len(marks) - 1 and cfg.get("badge_final")) else c
+        badge.append(f'<i class="nsb{j}">{html.escape(str(label))}</i>')
         t_on = st + 0.25 + (c - 1) * step
         tweens.append(f'tl.fromTo("#sc-{sid} .nsb{j}", {{opacity:0, scale:1.5}}, {{opacity:1, scale:1, duration:0.12}}, {t_on:.2f});')
         if j < len(marks) - 1:

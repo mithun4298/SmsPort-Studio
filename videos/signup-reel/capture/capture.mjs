@@ -34,8 +34,16 @@ const DUMMY = {
 };
 
 const VW = 430, VH = 932, DPR = 2.5;
-// Headed: headless Chromium sends screencast frames at 1x CSS size; headed sends full device pixels.
-const browser = await chromium.launch({ headless: process.env.HEADLESS === '1', args: ['--window-size=600,1100'] });
+// Old headless sends screencast frames at 1x; headed is capped by the screen's own scaling.
+// New headless (channel 'chromium') + forced device scale factor gives full device-pixel frames.
+const launchArgs = [`--force-device-scale-factor=${DPR}`];
+let browser;
+try {
+  browser = await chromium.launch({ channel: 'chromium', headless: true, args: launchArgs });
+} catch (e) {
+  console.warn('new headless unavailable, using headed:', e.message.split('\n')[0]);
+  browser = await chromium.launch({ headless: false, args: launchArgs });
+}
 const context = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: DPR });
 const page = await context.newPage();
 const cdp = await context.newCDPSession(page);
