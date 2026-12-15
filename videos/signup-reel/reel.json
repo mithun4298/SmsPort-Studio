@@ -1,0 +1,132 @@
+{
+  "theme": "mint",
+  "music": "activities/hour-between-clicks.mp3",
+  "music_volume": 0.16,
+  "music_swell_volume": 0.28,
+  "auto_duck": true,
+  "voice": {
+    "language_code": "en-IN"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "notif_storm",
+      "title": "Still using [red:1 phone] for business?",
+      "badge_final": "99+",
+      "clock": "10:18",
+      "stagger": 0.11,
+      "min_duration": 3.2,
+      "tts": "Most businesses think the official WhatsApp Business API takes days of tech work and developer setup.",
+      "pace": 1.12
+    },
+    {
+      "id": "pain",
+      "block": "pain_popups",
+      "mood": "dark",
+      "title": "1 phone. [red:Zero control.]",
+      "face": "😩",
+      "owner": "Owner, 11:40 PM",
+      "alerts": [
+        {"icon": "📵", "title": "Chats lost", "sub": "Phone changed · no backup"},
+        {"icon": "⏰", "title": "Missed follow-up", "sub": "Priya · waiting 2 days"},
+        {"icon": "⛔", "title": "Number blocked", "sub": "Too many bulk messages"}
+      ],
+      "tts": "So they keep using normal WhatsApp on one phone. Losing chats, missing follow-ups, and getting blocked on bulk messages.",
+      "pace": 1.1
+    },
+    {
+      "id": "golive",
+      "block": "browser_clip",
+      "title": "Go live in [em:under 2 minutes.]",
+      "video": "assets/signup.mp4",
+      "capture": "assets/signup.json",
+      "from_event": "home",
+      "start_offset": -0.35,
+      "to_event": "form",
+      "url": "smsport.in",
+      "type_url": true,
+      "window_h": 1380,
+      "focus": [
+        {"event": "tap_signup", "zoom": 1.25, "chip": "Tap Sign Up"}
+      ],
+      "tts": "But you can go live with your own WhatsApp AI marketing workspace, in under two minutes. Here's how. Go to SMS Port dot in, and tap Sign Up.",
+      "pace": 1.1
+    },
+    {
+      "id": "form",
+      "block": "browser_clip",
+      "title": "Fill [it:6 quick] fields",
+      "video": "assets/signup.mp4",
+      "capture": "assets/signup.json",
+      "from_event": "form",
+      "to_event": "end",
+      "url": "smsport.in/signup",
+      "window_h": 1380,
+      "whoosh": false,
+      "enter": "cut",
+      "focus": [
+        {"event": "focus_name", "zoom": 1.55, "chip": "Your name", "highlight": true},
+        {"event": "focus_business", "zoom": 1.55, "chip": "Workspace name", "highlight": true},
+        {"event": "focus_email", "zoom": 1.5, "chip": "Work email", "highlight": true},
+        {"event": "focus_password", "zoom": 1.55, "chip": "Password", "highlight": true},
+        {"event": "focus_phone", "zoom": 1.55, "chip": "WhatsApp number", "highlight": true},
+        {"event": "focus_category", "zoom": 1.45, "chip": "Business category", "highlight": true},
+        {"event": "hover_submit", "zoom": 1.2, "press": false, "chip": "Create workspace ✓"}
+      ],
+      "typing": [
+        ["focus_name", "done_name"], ["focus_business", "done_business"], ["focus_email", "done_email"],
+        ["focus_password", "done_password"], ["focus_phone", "done_phone"]
+      ],
+      "tts": "Enter your name, your business workspace name, work email, a password, and your WhatsApp number. Then pick your business category.",
+      "pace": 1.08
+    },
+    {
+      "id": "onboard",
+      "block": "screen_tour",
+      "title": "Verify. [em:Connect.] Done.",
+      "window_h": 1360,
+      "shots": [
+        {"img": "assets/signup-filled.png", "size": [1075, 2330], "url": "smsport.in/signup", "weight": 0.8,
+         "from": [0.5, 0.62, 1.0], "to": [0.5, 0.66, 0.9], "click": [0.5, 0.66, 0.55]},
+        {"img": "assets/docs/sign-up-verify.webp", "url": "smsport.in", "weight": 1.0, "enter": "flash",
+         "from": [0.5, 0.45, 0.5], "to": [0.5, 0.45, 0.42],
+         "toast": {"icon": "✓", "text": "Email verified", "sub": "One click from your inbox", "at": 0.45, "y": 760}},
+        {"img": "assets/docs/connect-whatsapp-start.webp", "url": "smsport.in · WhatsApp Setup", "weight": 1.0, "enter": "slide",
+         "from": [0.3, 0.3, 0.62], "to": [0.25, 0.25, 0.5], "click": [0.144, 0.19, 0.6], "label": "Connect [em:Meta WhatsApp]"},
+        {"img": "assets/docs/connect-whatsapp-connected.webp", "url": "smsport.in · WhatsApp Setup", "weight": 1.2, "enter": "flash",
+         "from": [0.35, 0.32, 0.62], "to": [0.32, 0.38, 0.5],
+         "toast": {"icon": "✓", "text": "API Status: Connected", "sub": "Official WhatsApp Cloud API", "at": 0.35, "y": 760}}
+      ],
+      "tts": "Tap Create workspace, verify your email in one click, and you're straight inside SMS Port onboarding, to connect your official Meta WhatsApp Business account.",
+      "pace": 1.1
+    },
+    {
+      "id": "features",
+      "block": "screen_tour",
+      "title": "No spreadsheets. [red:No coding.]",
+      "window_h": 1360,
+      "shots": [
+        {"img": "assets/docs/first-bot-connect.webp", "url": "smsport.in · Bot Builder", "label": "[em:AI] Chatbots",
+         "from": [0.4, 0.42, 0.55], "to": [0.62, 0.42, 0.5]},
+        {"img": "assets/docs/send-campaign-results.webp", "url": "smsport.in · Campaigns", "label": "Bulk [em:Campaigns]", "enter": "flash",
+         "from": [0.4, 0.38, 0.6], "to": [0.5, 0.4, 0.5]},
+        {"img": "assets/docs/live-chat-thread.webp", "url": "smsport.in · Live Chat", "label": "Shared [em:Team Inbox]", "enter": "flash",
+         "from": [0.5, 0.4, 0.6], "to": [0.5, 0.38, 0.5]}
+      ],
+      "tts": "No messy spreadsheets. No coding. Just AI chatbots, bulk campaigns, Flows, and a shared team inbox, ready to run.",
+      "pace": 1.1
+    },
+    {
+      "id": "cta",
+      "block": "comment_cta",
+      "kicker": "Launch your WhatsApp AI workspace.",
+      "title": "Comment [it:START] 👇",
+      "keyword": "START",
+      "dm_title": "Direct signup link + 2-min setup guide",
+      "dm_sub": "Sent to your DMs ✓",
+      "min_duration": 6.5,
+      "tts": "Comment START, and I'll send you the direct signup link, plus our two minute setup guide.",
+      "pace": 1.1
+    }
+  ]
+}

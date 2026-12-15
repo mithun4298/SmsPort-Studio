@@ -85,6 +85,8 @@ def wrap_scene(sid: str, st: float, dur: float, inner_html: str, tweens: list[st
         tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, x:-90}}, {{opacity:1, x:0, duration:0.32, ease:"power3.out"}}, {st:.2f});')
     elif enter == "drop":
         tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, y:-70, scale:1.04}}, {{opacity:1, y:0, scale:1, duration:0.34, ease:"back.out(1.3)"}}, {st:.2f});')
+    elif enter == "cut":
+        tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0}}, {{opacity:1, duration:0.01}}, {st:.2f});')
     elif enter == "zoom":
         tweens.append(f'tl.fromTo("#sc-{sid}", {{opacity:0, scale:1.10}}, {{opacity:1, scale:1, duration:0.30, ease:"power3.out"}}, {st:.2f});')
     else:
