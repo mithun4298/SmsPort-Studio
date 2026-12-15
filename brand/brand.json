@@ -1,0 +1,38 @@
+{
+  "name": "SMSPort",
+  "website": "smsport.in",
+  "handle": "@smsport.in",
+  "tagline": "Official WhatsApp Business API Platform",
+  "colors": {
+    "bg_light": "#f4fbf7",
+    "bg_mint": "#e6f9ef",
+    "ink": "#0f172a",
+    "muted": "#475569",
+    "emerald": "#10b981",
+    "emerald_dark": "#059669",
+    "blue": "#0284c7",
+    "red": "#ef4444",
+    "amber": "#f59e0b",
+    "card": "#ffffff",
+    "border": "#e2e8f0"
+  },
+  "fonts": {
+    "display": "Plus Jakarta Sans",
+    "file": "brand/fonts/PlusJakartaSans.ttf"
+  },
+  "voice": {
+    "provider": "sarvam",
+    "model": "bulbul:v4-flash",
+    "speaker": "ritu_hi_social",
+    "language_code": "hi-IN",
+    "pace": 1.12,
+    "pitch": 0.1,
+    "loudness": 1.6
+  },
+  "audio": {
+    "music_default": "brand/audio/music/chillhop/soft-gold-sky.mp3",
+    "music_volume": 0.16,
+    "sfx_dir": "brand/audio/sfx",
+    "sfx_volume": 0.45
+  }
+}

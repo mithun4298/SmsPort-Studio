@@ -1,0 +1,556 @@
+[
+  {
+    "id": "hook_1",
+    "tts": "क्या आपके क्लिनिक में भी कॉल मिस होने से मरीज़ छूट जाते हैं?",
+    "display": "Clinic mein calls miss hone se patients chhoot jaate hain?",
+    "audio": "voice/hook_1.mp3",
+    "duration": 3.136792,
+    "words": [
+      {
+        "word": "Clinic",
+        "start": 0.04,
+        "end": 0.414
+      },
+      {
+        "word": "mein",
+        "start": 0.414,
+        "end": 0.664
+      },
+      {
+        "word": "calls",
+        "start": 0.664,
+        "end": 0.976
+      },
+      {
+        "word": "miss",
+        "start": 0.976,
+        "end": 1.225
+      },
+      {
+        "word": "hone",
+        "start": 1.225,
+        "end": 1.475
+      },
+      {
+        "word": "se",
+        "start": 1.475,
+        "end": 1.6
+      },
+      {
+        "word": "patients",
+        "start": 1.6,
+        "end": 2.099
+      },
+      {
+        "word": "chhoot",
+        "start": 2.099,
+        "end": 2.473
+      },
+      {
+        "word": "jaate",
+        "start": 2.473,
+        "end": 2.785
+      },
+      {
+        "word": "hain?",
+        "start": 2.785,
+        "end": 3.097
+      }
+    ]
+  },
+  {
+    "id": "hook_2",
+    "tts": "सब यही कहते हैं — और स्टाफ रखना पड़ेगा!",
+    "display": "Sab yahi kehte hain: aur staff rakhna padega!",
+    "audio": "voice/hook_2.mp3",
+    "duration": 2.362083,
+    "words": [
+      {
+        "word": "Sab",
+        "start": 0.04,
+        "end": 0.22
+      },
+      {
+        "word": "yahi",
+        "start": 0.22,
+        "end": 0.46
+      },
+      {
+        "word": "kehte",
+        "start": 0.46,
+        "end": 0.761
+      },
+      {
+        "word": "hain:",
+        "start": 0.761,
+        "end": 1.061
+      },
+      {
+        "word": "aur",
+        "start": 1.061,
+        "end": 1.241
+      },
+      {
+        "word": "staff",
+        "start": 1.241,
+        "end": 1.541
+      },
+      {
+        "word": "rakhna",
+        "start": 1.541,
+        "end": 1.902
+      },
+      {
+        "word": "padega!",
+        "start": 1.902,
+        "end": 2.322
+      }
+    ]
+  },
+  {
+    "id": "myth",
+    "tts": "गलत! प्रॉब्लम स्टाफ की नहीं, मैनुअल सिस्टम की है।",
+    "display": "Galat. Problem staff ki nahi, manual system ki hai.",
+    "audio": "voice/myth.mp3",
+    "duration": 3.245458,
+    "words": [
+      {
+        "word": "Galat.",
+        "start": 0.04,
+        "end": 0.482
+      },
+      {
+        "word": "Problem",
+        "start": 0.482,
+        "end": 0.997
+      },
+      {
+        "word": "staff",
+        "start": 0.997,
+        "end": 1.365
+      },
+      {
+        "word": "ki",
+        "start": 1.365,
+        "end": 1.512
+      },
+      {
+        "word": "nahi,",
+        "start": 1.512,
+        "end": 1.88
+      },
+      {
+        "word": "manual",
+        "start": 1.88,
+        "end": 2.322
+      },
+      {
+        "word": "system",
+        "start": 2.322,
+        "end": 2.764
+      },
+      {
+        "word": "ki",
+        "start": 2.764,
+        "end": 2.911
+      },
+      {
+        "word": "hai.",
+        "start": 2.911,
+        "end": 3.205
+      }
+    ]
+  },
+  {
+    "id": "mistakes_1",
+    "tts": "असली वजह — तीन गलतियाँ। पहली, बिज़ी रिसेप्शन पर कॉल्स मिस होना।",
+    "display": "Asli wajah: 3 galtiyan. 01 Busy reception par calls miss.",
+    "audio": "voice/mistakes_1.mp3",
+    "duration": 4.649625,
+    "words": [
+      {
+        "word": "Asli",
+        "start": 0.04,
+        "end": 0.413
+      },
+      {
+        "word": "wajah:",
+        "start": 0.413,
+        "end": 0.973
+      },
+      {
+        "word": "3",
+        "start": 0.973,
+        "end": 1.159
+      },
+      {
+        "word": "galtiyan.",
+        "start": 1.159,
+        "end": 1.998
+      },
+      {
+        "word": "01",
+        "start": 1.998,
+        "end": 2.185
+      },
+      {
+        "word": "Busy",
+        "start": 2.185,
+        "end": 2.558
+      },
+      {
+        "word": "reception",
+        "start": 2.558,
+        "end": 3.397
+      },
+      {
+        "word": "par",
+        "start": 3.397,
+        "end": 3.677
+      },
+      {
+        "word": "calls",
+        "start": 3.677,
+        "end": 4.143
+      },
+      {
+        "word": "miss.",
+        "start": 4.143,
+        "end": 4.61
+      }
+    ]
+  },
+  {
+    "id": "mistakes_2",
+    "tts": "दूसरी, हर बुकिंग की मैनुअल कन्फर्मेशन।",
+    "display": "02 Har booking ki manual confirmation.",
+    "audio": "voice/mistakes_2.mp3",
+    "duration": 2.879625,
+    "words": [
+      {
+        "word": "02",
+        "start": 0.04,
+        "end": 0.21
+      },
+      {
+        "word": "Har",
+        "start": 0.21,
+        "end": 0.464
+      },
+      {
+        "word": "booking",
+        "start": 0.464,
+        "end": 1.058
+      },
+      {
+        "word": "ki",
+        "start": 1.058,
+        "end": 1.228
+      },
+      {
+        "word": "manual",
+        "start": 1.228,
+        "end": 1.737
+      },
+      {
+        "word": "confirmation.",
+        "start": 1.737,
+        "end": 2.84
+      }
+    ]
+  },
+  {
+    "id": "mistakes_3",
+    "tts": "तीसरी, समय पर रिमाइंडर ना जाने से पेशेंट्स का ना आना।",
+    "display": "03 Reminder na jaane se patient no-shows.",
+    "audio": "voice/mistakes_3.mp3",
+    "duration": 3.666833,
+    "words": [
+      {
+        "word": "03",
+        "start": 0.04,
+        "end": 0.245
+      },
+      {
+        "word": "Reminder",
+        "start": 0.245,
+        "end": 1.065
+      },
+      {
+        "word": "na",
+        "start": 1.065,
+        "end": 1.27
+      },
+      {
+        "word": "jaane",
+        "start": 1.27,
+        "end": 1.782
+      },
+      {
+        "word": "se",
+        "start": 1.782,
+        "end": 1.987
+      },
+      {
+        "word": "patient",
+        "start": 1.987,
+        "end": 2.705
+      },
+      {
+        "word": "no-shows.",
+        "start": 2.705,
+        "end": 3.627
+      }
+    ]
+  },
+  {
+    "id": "solution",
+    "tts": "सही तरीका देखो। ये है एसएमएस पोर्ट का ऑफिशियल व्हाट्सऐप एपीआई।",
+    "display": "Sahi tarika dekho. Official WhatsApp Business API.",
+    "audio": "voice/solution.mp3",
+    "duration": 4.705792,
+    "words": [
+      {
+        "word": "Sahi",
+        "start": 0.04,
+        "end": 0.461
+      },
+      {
+        "word": "tarika",
+        "start": 0.461,
+        "end": 1.091
+      },
+      {
+        "word": "dekho.",
+        "start": 1.091,
+        "end": 1.722
+      },
+      {
+        "word": "Official",
+        "start": 1.722,
+        "end": 2.563
+      },
+      {
+        "word": "WhatsApp",
+        "start": 2.563,
+        "end": 3.404
+      },
+      {
+        "word": "Business",
+        "start": 3.404,
+        "end": 4.245
+      },
+      {
+        "word": "API.",
+        "start": 4.245,
+        "end": 4.666
+      }
+    ]
+  },
+  {
+    "id": "bot_flow",
+    "tts": "मरीज़ व्हाट्सऐप पर खुद डॉक्टर और स्लॉट चुनता है — एक टैप में बुकिंग कन्फर्म!",
+    "display": "Patient khud doctor aur slot choose kare — 1-tap confirm!",
+    "audio": "voice/bot_flow.mp3",
+    "duration": 4.547042,
+    "words": [
+      {
+        "word": "Patient",
+        "start": 0.04,
+        "end": 0.678
+      },
+      {
+        "word": "khud",
+        "start": 0.678,
+        "end": 1.043
+      },
+      {
+        "word": "doctor",
+        "start": 1.043,
+        "end": 1.59
+      },
+      {
+        "word": "aur",
+        "start": 1.59,
+        "end": 1.863
+      },
+      {
+        "word": "slot",
+        "start": 1.863,
+        "end": 2.228
+      },
+      {
+        "word": "choose",
+        "start": 2.228,
+        "end": 2.775
+      },
+      {
+        "word": "kare",
+        "start": 2.775,
+        "end": 3.14
+      },
+      {
+        "word": "—",
+        "start": 3.14,
+        "end": 3.322
+      },
+      {
+        "word": "1-tap",
+        "start": 3.322,
+        "end": 3.778
+      },
+      {
+        "word": "confirm!",
+        "start": 3.778,
+        "end": 4.507
+      }
+    ]
+  },
+  {
+    "id": "live_report",
+    "tts": "और एसएमएस पोर्ट डैशबोर्ड पर लाइव दिखता है — कितने बुक हुए, कितने कन्फर्म हुए!",
+    "display": "Live SMSPort report: Booked, Confirmed aur Reminders!",
+    "audio": "voice/live_report.mp3",
+    "duration": 5.2805,
+    "words": [
+      {
+        "word": "Live",
+        "start": 0.04,
+        "end": 0.483
+      },
+      {
+        "word": "SMSPort",
+        "start": 0.483,
+        "end": 1.257
+      },
+      {
+        "word": "report:",
+        "start": 1.257,
+        "end": 2.032
+      },
+      {
+        "word": "Booked,",
+        "start": 2.032,
+        "end": 2.806
+      },
+      {
+        "word": "Confirmed",
+        "start": 2.806,
+        "end": 3.802
+      },
+      {
+        "word": "aur",
+        "start": 3.802,
+        "end": 4.134
+      },
+      {
+        "word": "Reminders!",
+        "start": 4.134,
+        "end": 5.24
+      }
+    ]
+  },
+  {
+    "id": "rule",
+    "tts": "सिंपल रूल — ऑफिशियल बॉट, ऑटो बुकिंग और टाइम पर रिमाइंडर।",
+    "display": "Simple rule: Official Bot + Auto Booking + Reminders.",
+    "audio": "voice/rule.mp3",
+    "duration": 3.756125,
+    "words": [
+      {
+        "word": "Simple",
+        "start": 0.04,
+        "end": 0.509
+      },
+      {
+        "word": "rule:",
+        "start": 0.509,
+        "end": 0.9
+      },
+      {
+        "word": "Official",
+        "start": 0.9,
+        "end": 1.526
+      },
+      {
+        "word": "Bot",
+        "start": 1.526,
+        "end": 1.761
+      },
+      {
+        "word": "+",
+        "start": 1.761,
+        "end": 1.917
+      },
+      {
+        "word": "Auto",
+        "start": 1.917,
+        "end": 2.23
+      },
+      {
+        "word": "Booking",
+        "start": 2.23,
+        "end": 2.778
+      },
+      {
+        "word": "+",
+        "start": 2.778,
+        "end": 2.934
+      },
+      {
+        "word": "Reminders.",
+        "start": 2.934,
+        "end": 3.716
+      }
+    ]
+  },
+  {
+    "id": "cta",
+    "tts": "क्लिनिक चलाना अब आसान है! अभी एसएमएस पोर्ट डॉट इन चेक करें और फॉलो कर लें।",
+    "display": "Clinic chalana ab smart hai. Follow karo, smsport.in!",
+    "audio": "voice/cta.mp3",
+    "duration": 5.351542,
+    "words": [
+      {
+        "word": "Clinic",
+        "start": 0.04,
+        "end": 0.728
+      },
+      {
+        "word": "chalana",
+        "start": 0.728,
+        "end": 1.53
+      },
+      {
+        "word": "ab",
+        "start": 1.53,
+        "end": 1.759
+      },
+      {
+        "word": "smart",
+        "start": 1.759,
+        "end": 2.332
+      },
+      {
+        "word": "hai.",
+        "start": 2.332,
+        "end": 2.79
+      },
+      {
+        "word": "Follow",
+        "start": 2.79,
+        "end": 3.478
+      },
+      {
+        "word": "karo,",
+        "start": 3.478,
+        "end": 4.051
+      },
+      {
+        "word": "smsport.in!",
+        "start": 4.051,
+        "end": 5.312
+      }
+    ]
+  }
+]

@@ -3,6 +3,9 @@ node_modules/
 
 # Large / generated media: keep out of git
 models/
+brand/audio/music/*
+!brand/audio/music/.gitkeep
+tools/__pycache__/
 output/*
 !output/.gitkeep
 voices/*
@@ -13,6 +16,10 @@ references/*
 !references/.gitkeep
 !references/README.md
 videos/*/test-results/
+videos/*/voice/
+videos/*/demo/
+templates/*/voice/
+templates/*/demo/
 **/.hyperframes/
 
 # Never commit keys

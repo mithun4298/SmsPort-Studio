@@ -1,0 +1,996 @@
+{
+  "license": "CC0-1.0",
+  "sfx": [
+    {
+      "file": "sfx/pop.mp3",
+      "source": "drop_003.wav",
+      "duration": 0.2,
+      "size_kb": 6.2,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/pop_soft.mp3",
+      "source": "drop_002.wav",
+      "duration": 0.2,
+      "size_kb": 6.2,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/pluck.mp3",
+      "source": "pluck_001.wav",
+      "duration": 0.11,
+      "size_kb": 4.3,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/click.mp3",
+      "source": "click_002.wav",
+      "duration": 0.01,
+      "size_kb": 1.9,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/tick.mp3",
+      "source": "tick_001.wav",
+      "duration": 0.04,
+      "size_kb": 2.5,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/switch.mp3",
+      "source": "switch_002.wav",
+      "duration": 0.62,
+      "size_kb": 16.0,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/toggle.mp3",
+      "source": "toggle_002.wav",
+      "duration": 0.14,
+      "size_kb": 4.9,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/swoosh_in.mp3",
+      "source": "maximize_006.wav",
+      "duration": 0.39,
+      "size_kb": 10.5,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/swoosh_out.mp3",
+      "source": "minimize_006.wav",
+      "duration": 0.38,
+      "size_kb": 10.5,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/open.mp3",
+      "source": "open_002.wav",
+      "duration": 0.32,
+      "size_kb": 9.2,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/close.mp3",
+      "source": "close_002.wav",
+      "duration": 0.33,
+      "size_kb": 9.2,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/scroll.mp3",
+      "source": "scroll_002.wav",
+      "duration": 1.01,
+      "size_kb": 25.1,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/ding.mp3",
+      "source": "glass_004.wav",
+      "duration": 0.71,
+      "size_kb": 18.4,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/confirm.mp3",
+      "source": "confirmation_002.wav",
+      "duration": 0.56,
+      "size_kb": 14.7,
+      "sample_rate": "44100"
+    },
+    {
+      "file": "sfx/error.mp3",
+      "source": "error_004.wav",
+      "duration": 0.1,
+      "size_kb": 3.7,
+      "sample_rate": "44100"
+    }
+  ],
+  "music": {
+    "categories": [
+      {
+        "slug": "chillhop",
+        "label": "Chillhop & Cozy Beats",
+        "trackCount": 8
+      },
+      {
+        "slug": "jazzhop",
+        "label": "Jazz Lounge & Bookstore Grooves",
+        "trackCount": 12
+      },
+      {
+        "slug": "ambient-lofi",
+        "label": "Ambient Drift & Dreamscapes",
+        "trackCount": 21
+      },
+      {
+        "slug": "soul-rnb",
+        "label": "Soul, Slow Jams & Warm Rooms",
+        "trackCount": 21
+      },
+      {
+        "slug": "asian-lofi",
+        "label": "Asian & Zen Lo-Fi",
+        "trackCount": 8
+      },
+      {
+        "slug": "funk-soul",
+        "label": "Funk, Soul & Retro Bounce",
+        "trackCount": 14
+      },
+      {
+        "slug": "seasonal-weather",
+        "label": "Seasons, Rain & Weather",
+        "trackCount": 27
+      },
+      {
+        "slug": "late-night",
+        "label": "Late Night, Neon & After Hours",
+        "trackCount": 18
+      },
+      {
+        "slug": "activities",
+        "label": "Focus, Rituals & Daily Routines",
+        "trackCount": 29
+      },
+      {
+        "slug": "hybrid",
+        "label": "Hybrid, World & Cinematic",
+        "trackCount": 8
+      }
+    ],
+    "tracks": [
+      {
+        "title": "Rain Off the Neon Signs",
+        "category": "late-night",
+        "file": "music/late-night/rain-off-the-neon-signs.mp3"
+      },
+      {
+        "title": "Last Train Home",
+        "category": "late-night",
+        "file": "music/late-night/last-train-home.mp3"
+      },
+      {
+        "title": "Rooftop Static Dreams",
+        "category": "late-night",
+        "file": "music/late-night/rooftop-static-dreams.mp3"
+      },
+      {
+        "title": "Electric Puddles",
+        "category": "late-night",
+        "file": "music/late-night/electric-puddles.mp3"
+      },
+      {
+        "title": "Blinds and Headlights",
+        "category": "late-night",
+        "file": "music/late-night/blinds-and-headlights.mp3"
+      },
+      {
+        "title": "Antenna After Midnight",
+        "category": "late-night",
+        "file": "music/late-night/antenna-after-midnight.mp3"
+      },
+      {
+        "title": "Platform After Rain",
+        "category": "late-night",
+        "file": "music/late-night/platform-after-rain.mp3"
+      },
+      {
+        "title": "3 AM Echoes",
+        "category": "late-night",
+        "file": "music/late-night/3-am-echoes.mp3"
+      },
+      {
+        "title": "Elevator To the Moon",
+        "category": "late-night",
+        "file": "music/late-night/elevator-to-the-moon.mp3"
+      },
+      {
+        "title": "Headlights on the Divider",
+        "category": "late-night",
+        "file": "music/late-night/headlights-on-the-divider.mp3"
+      },
+      {
+        "title": "Midnight Window Glow",
+        "category": "late-night",
+        "file": "music/late-night/midnight-window-glow.mp3"
+      },
+      {
+        "title": "Midnight on My Mind",
+        "category": "late-night",
+        "file": "music/late-night/midnight-on-my-mind.mp3"
+      },
+      {
+        "title": "High Rise Haze",
+        "category": "late-night",
+        "file": "music/late-night/high-rise-haze.mp3"
+      },
+      {
+        "title": "Warm Mile Markers",
+        "category": "late-night",
+        "file": "music/late-night/warm-mile-markers.mp3"
+      },
+      {
+        "title": "Last Call at Table Nine",
+        "category": "late-night",
+        "file": "music/late-night/last-call-at-table-nine.mp3"
+      },
+      {
+        "title": "Half Empty Coupe",
+        "category": "late-night",
+        "file": "music/late-night/half-empty-coupe.mp3"
+      },
+      {
+        "title": "Empty Street Static",
+        "category": "late-night",
+        "file": "music/late-night/empty-street-static.mp3"
+      },
+      {
+        "title": "Streetlights in the Rearview",
+        "category": "late-night",
+        "file": "music/late-night/streetlights-in-the-rearview.mp3"
+      },
+      {
+        "title": "Breezy Afternoon Terrace",
+        "category": "jazzhop",
+        "file": "music/jazzhop/breezy-afternoon-terrace.mp3"
+      },
+      {
+        "title": "Ashes in the Coffee Cup",
+        "category": "jazzhop",
+        "file": "music/jazzhop/ashes-in-the-coffee-cup.mp3"
+      },
+      {
+        "title": "Dust and Hardcovers",
+        "category": "jazzhop",
+        "file": "music/jazzhop/dust-and-hardcovers.mp3"
+      },
+      {
+        "title": "Saxophone in the Rain",
+        "category": "jazzhop",
+        "file": "music/jazzhop/saxophone-in-the-rain.mp3"
+      },
+      {
+        "title": "Last Call in C Minor",
+        "category": "jazzhop",
+        "file": "music/jazzhop/last-call-in-c-minor.mp3"
+      },
+      {
+        "title": "Velvet Cigarette Haze",
+        "category": "jazzhop",
+        "file": "music/jazzhop/velvet-cigarette-haze.mp3"
+      },
+      {
+        "title": "Candlelit at 70 BPM",
+        "category": "jazzhop",
+        "file": "music/jazzhop/candlelit-at-70-bpm.mp3"
+      },
+      {
+        "title": "Midnight Amber Room",
+        "category": "jazzhop",
+        "file": "music/jazzhop/midnight-amber-room.mp3"
+      },
+      {
+        "title": "Stacks of Quiet Books",
+        "category": "jazzhop",
+        "file": "music/jazzhop/stacks-of-quiet-books.mp3"
+      },
+      {
+        "title": "Rain on the Boulevard",
+        "category": "jazzhop",
+        "file": "music/jazzhop/rain-on-the-boulevard.mp3"
+      },
+      {
+        "title": "Harbor Before Words",
+        "category": "jazzhop",
+        "file": "music/jazzhop/harbor-before-words.mp3"
+      },
+      {
+        "title": "Linen and Limoncello",
+        "category": "jazzhop",
+        "file": "music/jazzhop/linen-and-limoncello.mp3"
+      },
+      {
+        "title": "Almost Floating",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/almost-floating.mp3"
+      },
+      {
+        "title": "Deep Space Loop",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/deep-space-loop.mp3"
+      },
+      {
+        "title": "First Light on the Ridge",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/first-light-on-the-ridge.mp3"
+      },
+      {
+        "title": "Warm Constellations",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/warm-constellations.mp3"
+      },
+      {
+        "title": "Misty Mountain Sunrise",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/misty-mountain-sunrise.mp3"
+      },
+      {
+        "title": "Tide Pools at Twilight",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/tide-pools-at-twilight.mp3"
+      },
+      {
+        "title": "Underwater Dreamscape",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/underwater-dreamscape.mp3"
+      },
+      {
+        "title": "Blue Below the Surface",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/blue-below-the-surface.mp3"
+      },
+      {
+        "title": "Drifting Through Fog",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/drifting-through-fog.mp3"
+      },
+      {
+        "title": "Stained Glass Static",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/stained-glass-static.mp3"
+      },
+      {
+        "title": "Moonlit Moss",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/moonlit-moss.mp3"
+      },
+      {
+        "title": "Cathedral Hiss",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/cathedral-hiss.mp3"
+      },
+      {
+        "title": "Ghosts on the Hillside",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/ghosts-on-the-hillside.mp3"
+      },
+      {
+        "title": "Satellite Lullaby",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/satellite-lullaby.mp3"
+      },
+      {
+        "title": "Glasshouse Ghosts",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/glasshouse-ghosts.mp3"
+      },
+      {
+        "title": "Orbiting in Silence",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/orbiting-in-silence.mp3"
+      },
+      {
+        "title": "Green After Midnight",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/green-after-midnight.mp3"
+      },
+      {
+        "title": "Sea Glass Evening",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/sea-glass-evening.mp3"
+      },
+      {
+        "title": "Soft Weightless Hours",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/soft-weightless-hours.mp3"
+      },
+      {
+        "title": "Aurora on Mute",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/aurora-on-mute.mp3"
+      },
+      {
+        "title": "Polar Afterglow",
+        "category": "ambient-lofi",
+        "file": "music/ambient-lofi/polar-afterglow.mp3"
+      },
+      {
+        "title": "Glow on the Overpass",
+        "category": "chillhop",
+        "file": "music/chillhop/glow-on-the-overpass.mp3"
+      },
+      {
+        "title": "Window Seat Daydream",
+        "category": "chillhop",
+        "file": "music/chillhop/window-seat-daydream.mp3"
+      },
+      {
+        "title": "Dust on the Morning Keys",
+        "category": "chillhop",
+        "file": "music/chillhop/dust-on-the-morning-keys.mp3"
+      },
+      {
+        "title": "Sunset Offbeat",
+        "category": "chillhop",
+        "file": "music/chillhop/sunset-offbeat.mp3"
+      },
+      {
+        "title": "Sidewalk Slow Jam",
+        "category": "chillhop",
+        "file": "music/chillhop/sidewalk-slow-jam.mp3"
+      },
+      {
+        "title": "Porchlight Golden Hour",
+        "category": "chillhop",
+        "file": "music/chillhop/porchlight-golden-hour.mp3"
+      },
+      {
+        "title": "Dusk Between Stoops",
+        "category": "chillhop",
+        "file": "music/chillhop/dusk-between-stoops.mp3"
+      },
+      {
+        "title": "Soft Gold Sky",
+        "category": "chillhop",
+        "file": "music/chillhop/soft-gold-sky.mp3"
+      },
+      {
+        "title": "Summer Curbside Glow",
+        "category": "funk-soul",
+        "file": "music/funk-soul/summer-curbside-glow.mp3"
+      },
+      {
+        "title": "Dust on the Needle",
+        "category": "funk-soul",
+        "file": "music/funk-soul/dust-on-the-needle.mp3"
+      },
+      {
+        "title": "Burnt Sunset Groove",
+        "category": "funk-soul",
+        "file": "music/funk-soul/burnt-sunset-groove.mp3"
+      },
+      {
+        "title": "Basement Groove 86",
+        "category": "funk-soul",
+        "file": "music/funk-soul/basement-groove-86.mp3"
+      },
+      {
+        "title": "Roller Rink Reverie",
+        "category": "funk-soul",
+        "file": "music/funk-soul/roller-rink-reverie.mp3"
+      },
+      {
+        "title": "Peach Cobbler Static",
+        "category": "funk-soul",
+        "file": "music/funk-soul/peach-cobbler-static.mp3"
+      },
+      {
+        "title": "Smoke in the Orange Sky",
+        "category": "funk-soul",
+        "file": "music/funk-soul/smoke-in-the-orange-sky.mp3"
+      },
+      {
+        "title": "Mirrorball Slow Roll",
+        "category": "funk-soul",
+        "file": "music/funk-soul/mirrorball-slow-roll.mp3"
+      },
+      {
+        "title": "Cassette Basement Bounce",
+        "category": "funk-soul",
+        "file": "music/funk-soul/cassette-basement-bounce.mp3"
+      },
+      {
+        "title": "Dusty Jukebox Heart",
+        "category": "funk-soul",
+        "file": "music/funk-soul/dusty-jukebox-heart.mp3"
+      },
+      {
+        "title": "Grandmas Kitchen on Sunday",
+        "category": "funk-soul",
+        "file": "music/funk-soul/grandmas-kitchen-on-sunday.mp3"
+      },
+      {
+        "title": "Neon on the Diner Floor",
+        "category": "funk-soul",
+        "file": "music/funk-soul/neon-on-the-diner-floor.mp3"
+      },
+      {
+        "title": "Motel Soul Radio",
+        "category": "funk-soul",
+        "file": "music/funk-soul/motel-soul-radio.mp3"
+      },
+      {
+        "title": "Block Party Slow Jam",
+        "category": "funk-soul",
+        "file": "music/funk-soul/block-party-slow-jam.mp3"
+      },
+      {
+        "title": "Mat and Morning Light",
+        "category": "activities",
+        "file": "music/activities/mat-and-morning-light.mp3"
+      },
+      {
+        "title": "Hour Between Clicks",
+        "category": "activities",
+        "file": "music/activities/hour-between-clicks.mp3"
+      },
+      {
+        "title": "Cursor After Midnight",
+        "category": "activities",
+        "file": "music/activities/cursor-after-midnight.mp3"
+      },
+      {
+        "title": "Quiet Lungs Quiet Light",
+        "category": "activities",
+        "file": "music/activities/quiet-lungs-quiet-light.mp3"
+      },
+      {
+        "title": "First Coffee Thoughts",
+        "category": "activities",
+        "file": "music/activities/first-coffee-thoughts.mp3"
+      },
+      {
+        "title": "Dust in the Curtains",
+        "category": "activities",
+        "file": "music/activities/dust-in-the-curtains.mp3"
+      },
+      {
+        "title": "Terminal Rain",
+        "category": "activities",
+        "file": "music/activities/terminal-rain.mp3"
+      },
+      {
+        "title": "Sunrise Stretch Flow",
+        "category": "activities",
+        "file": "music/activities/sunrise-stretch-flow.mp3"
+      },
+      {
+        "title": "Kettle Before Work",
+        "category": "activities",
+        "file": "music/activities/kettle-before-work.mp3"
+      },
+      {
+        "title": "Coffee Ring Notebook",
+        "category": "activities",
+        "file": "music/activities/coffee-ring-notebook.mp3"
+      },
+      {
+        "title": "Continue Screen Dreams",
+        "category": "activities",
+        "file": "music/activities/continue-screen-dreams.mp3"
+      },
+      {
+        "title": "Margin Notes at Dusk",
+        "category": "activities",
+        "file": "music/activities/margin-notes-at-dusk.mp3"
+      },
+      {
+        "title": "Watercolors By the Window",
+        "category": "activities",
+        "file": "music/activities/watercolors-by-the-window.mp3"
+      },
+      {
+        "title": "Graphite in the Quiet",
+        "category": "activities",
+        "file": "music/activities/graphite-in-the-quiet.mp3"
+      },
+      {
+        "title": "Graphite Mornings",
+        "category": "activities",
+        "file": "music/activities/graphite-mornings.mp3"
+      },
+      {
+        "title": "Brushstrokes and Rain",
+        "category": "activities",
+        "file": "music/activities/brushstrokes-and-rain.mp3"
+      },
+      {
+        "title": "Dog Eared Pages",
+        "category": "activities",
+        "file": "music/activities/dog-eared-pages.mp3"
+      },
+      {
+        "title": "Sunday Light Through Lace",
+        "category": "activities",
+        "file": "music/activities/sunday-light-through-lace.mp3"
+      },
+      {
+        "title": "Pancakes in the Sun",
+        "category": "activities",
+        "file": "music/activities/pancakes-in-the-sun.mp3"
+      },
+      {
+        "title": "Morning Pages",
+        "category": "activities",
+        "file": "music/activities/morning-pages.mp3"
+      },
+      {
+        "title": "Butter and Windowlight",
+        "category": "activities",
+        "file": "music/activities/butter-and-windowlight.mp3"
+      },
+      {
+        "title": "Faded Corners of the Page",
+        "category": "activities",
+        "file": "music/activities/faded-corners-of-the-page.mp3"
+      },
+      {
+        "title": "2 AM Debug Loop",
+        "category": "activities",
+        "file": "music/activities/2-am-debug-loop.mp3"
+      },
+      {
+        "title": "Stacks of Quiet Hours",
+        "category": "activities",
+        "file": "music/activities/stacks-of-quiet-hours.mp3"
+      },
+      {
+        "title": "Morning in the Hiss",
+        "category": "activities",
+        "file": "music/activities/morning-in-the-hiss.mp3"
+      },
+      {
+        "title": "Pixel Quest Save Point",
+        "category": "activities",
+        "file": "music/activities/pixel-quest-save-point.mp3"
+      },
+      {
+        "title": "Chapter By Lamplight",
+        "category": "activities",
+        "file": "music/activities/chapter-by-lamplight.mp3"
+      },
+      {
+        "title": "Penciled Sunbeams",
+        "category": "activities",
+        "file": "music/activities/penciled-sunbeams.mp3"
+      },
+      {
+        "title": "Exhale the Morning",
+        "category": "activities",
+        "file": "music/activities/exhale-the-morning.mp3"
+      },
+      {
+        "title": "Candle Wax Heart",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/candle-wax-heart.mp3"
+      },
+      {
+        "title": "Barefoot in the Kitchen",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/barefoot-in-the-kitchen.mp3"
+      },
+      {
+        "title": "Record Player Embrace",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/record-player-embrace.mp3"
+      },
+      {
+        "title": "Envelope on the Bed",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/envelope-on-the-bed.mp3"
+      },
+      {
+        "title": "Skyline and Satin",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/skyline-and-satin.mp3"
+      },
+      {
+        "title": "Slow Dance in the Living Room",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/slow-dance-in-the-living-room.mp3"
+      },
+      {
+        "title": "Polaroids in A Shoebox",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/polaroids-in-a-shoebox.mp3"
+      },
+      {
+        "title": "Slow Dancing By the Stove",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/slow-dancing-by-the-stove.mp3"
+      },
+      {
+        "title": "Golden Afternoon Groove",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/golden-afternoon-groove.mp3"
+      },
+      {
+        "title": "3AM Sink Light",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/3am-sink-light.mp3"
+      },
+      {
+        "title": "Old Photos New Heart",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/old-photos-new-heart.mp3"
+      },
+      {
+        "title": "Velvet Candle Smoke",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/velvet-candle-smoke.mp3"
+      },
+      {
+        "title": "Rooftop Slow Jam",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/rooftop-slow-jam.mp3"
+      },
+      {
+        "title": "Lazy Love Letter Afternoon",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/lazy-love-letter-afternoon.mp3"
+      },
+      {
+        "title": "Kitchen After the Party",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/kitchen-after-the-party.mp3"
+      },
+      {
+        "title": "Porcelain Heartbeat",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/porcelain-heartbeat.mp3"
+      },
+      {
+        "title": "Midnight Table Talk",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/midnight-table-talk.mp3"
+      },
+      {
+        "title": "Scattered Sheet Music",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/scattered-sheet-music.mp3"
+      },
+      {
+        "title": "Midnight Notes on the Floor",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/midnight-notes-on-the-floor.mp3"
+      },
+      {
+        "title": "Honey on the Speakers",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/honey-on-the-speakers.mp3"
+      },
+      {
+        "title": "Rain on Your Hoodie",
+        "category": "soul-rnb",
+        "file": "music/soul-rnb/rain-on-your-hoodie.mp3"
+      },
+      {
+        "title": "Cassette Pastel Nights",
+        "category": "hybrid",
+        "file": "music/hybrid/cassette-pastel-nights.mp3"
+      },
+      {
+        "title": "Cafe Da Tarde",
+        "category": "hybrid",
+        "file": "music/hybrid/cafe-da-tarde.mp3"
+      },
+      {
+        "title": "Quiet Credits",
+        "category": "hybrid",
+        "file": "music/hybrid/quiet-credits.mp3"
+      },
+      {
+        "title": "End Scene Glow",
+        "category": "hybrid",
+        "file": "music/hybrid/end-scene-glow.mp3"
+      },
+      {
+        "title": "Midnight Steam and Mango Skin",
+        "category": "hybrid",
+        "file": "music/hybrid/midnight-steam-and-mango-skin.mp3"
+      },
+      {
+        "title": "Savanna Slow Glow",
+        "category": "hybrid",
+        "file": "music/hybrid/savanna-slow-glow.mp3"
+      },
+      {
+        "title": "Dusk on Red Earth",
+        "category": "hybrid",
+        "file": "music/hybrid/dusk-on-red-earth.mp3"
+      },
+      {
+        "title": "VHS Heartbeat",
+        "category": "hybrid",
+        "file": "music/hybrid/vhs-heartbeat.mp3"
+      },
+      {
+        "title": "Starlight in the Sand",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/starlight-in-the-sand.mp3"
+      },
+      {
+        "title": "A Taste of Spring",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/a-taste-of-spring.mp3"
+      },
+      {
+        "title": "Spring Garden Loops",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/spring-garden-loops.mp3"
+      },
+      {
+        "title": "After School Rain",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/after-school-rain.mp3"
+      },
+      {
+        "title": "Sidewalk Puddles",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/sidewalk-puddles.mp3"
+      },
+      {
+        "title": "Petals in the Breeze",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/petals-in-the-breeze.mp3"
+      },
+      {
+        "title": "Fallen Leaves Loop",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/fallen-leaves-loop.mp3"
+      },
+      {
+        "title": "Amber Windowpane",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/amber-windowpane.mp3"
+      },
+      {
+        "title": "Palm Breeze Nap",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/palm-breeze-nap.mp3"
+      },
+      {
+        "title": "Lemonade Film Grain",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/lemonade-film-grain.mp3"
+      },
+      {
+        "title": "Bloom Between Showers",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/bloom-between-showers.mp3"
+      },
+      {
+        "title": "Picnic Polaroids",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/picnic-polaroids.mp3"
+      },
+      {
+        "title": "Winter Turntable",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/winter-turntable.mp3"
+      },
+      {
+        "title": "Snow on the Needle",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/snow-on-the-needle.mp3"
+      },
+      {
+        "title": "Petals After Rain",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/petals-after-rain.mp3"
+      },
+      {
+        "title": "Mist Over Green Fields",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/mist-over-green-fields.mp3"
+      },
+      {
+        "title": "Embers After Midnight",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/embers-after-midnight.mp3"
+      },
+      {
+        "title": "Fireplace Loop",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/fireplace-loop.mp3"
+      },
+      {
+        "title": "Moon Over Red Dunes",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/moon-over-red-dunes.mp3"
+      },
+      {
+        "title": "Storm Over Side Streets",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/storm-over-side-streets.mp3"
+      },
+      {
+        "title": "Tide Stained Polaroids",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/tide-stained-polaroids.mp3"
+      },
+      {
+        "title": "Hammock in the Shade",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/hammock-in-the-shade.mp3"
+      },
+      {
+        "title": "Fieldnotes at Dawn",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/fieldnotes-at-dawn.mp3"
+      },
+      {
+        "title": "Blossoms on the Pavement",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/blossoms-on-the-pavement.mp3"
+      },
+      {
+        "title": "Thunder in the Dust",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/thunder-in-the-dust.mp3"
+      },
+      {
+        "title": "Autumn on the Window Glass",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/autumn-on-the-window-glass.mp3"
+      },
+      {
+        "title": "Amber Sidewalks",
+        "category": "seasonal-weather",
+        "file": "music/seasonal-weather/amber-sidewalks.mp3"
+      },
+      {
+        "title": "Misty Steam Quiet Dreams",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/misty-steam-quiet-dreams.mp3"
+      },
+      {
+        "title": "Temple at Dawn",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/temple-at-dawn.mp3"
+      },
+      {
+        "title": "Lanterns in Slow Motion",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/lanterns-in-slow-motion.mp3"
+      },
+      {
+        "title": "Paper Lantern Rain",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/paper-lantern-rain.mp3"
+      },
+      {
+        "title": "Bells Before Sunrise",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/bells-before-sunrise.mp3"
+      },
+      {
+        "title": "Bamboo Shadow Waltz",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/bamboo-shadow-waltz.mp3"
+      },
+      {
+        "title": "Teacup Morning Fog",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/teacup-morning-fog.mp3"
+      },
+      {
+        "title": "Moon Through Bamboo",
+        "category": "asian-lofi",
+        "file": "music/asian-lofi/moon-through-bamboo.mp3"
+      }
+    ]
+  }
+}
