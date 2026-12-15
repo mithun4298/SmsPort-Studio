@@ -1,0 +1,167 @@
+[
+  {
+    "id": "intro",
+    "kind": "intro",
+    "step": null
+  },
+  {
+    "id": "need",
+    "kind": "need",
+    "step": null
+  },
+  {
+    "id": "s1",
+    "kind": "step",
+    "step": 1
+  },
+  {
+    "id": "s1b1",
+    "kind": "bullet",
+    "step": 1
+  },
+  {
+    "id": "s1b2",
+    "kind": "bullet",
+    "step": 1
+  },
+  {
+    "id": "s1b3",
+    "kind": "bullet",
+    "step": 1
+  },
+  {
+    "id": "s1tip",
+    "kind": "tip",
+    "step": 1
+  },
+  {
+    "id": "s2",
+    "kind": "step",
+    "step": 2
+  },
+  {
+    "id": "s2b1",
+    "kind": "bullet",
+    "step": 2
+  },
+  {
+    "id": "s2b2",
+    "kind": "bullet",
+    "step": 2
+  },
+  {
+    "id": "s2b3",
+    "kind": "bullet",
+    "step": 2
+  },
+  {
+    "id": "s2b4",
+    "kind": "bullet",
+    "step": 2
+  },
+  {
+    "id": "s2b5",
+    "kind": "bullet",
+    "step": 2
+  },
+  {
+    "id": "s2tip",
+    "kind": "tip",
+    "step": 2
+  },
+  {
+    "id": "s3",
+    "kind": "step",
+    "step": 3
+  },
+  {
+    "id": "s3b1",
+    "kind": "bullet",
+    "step": 3
+  },
+  {
+    "id": "s3b2",
+    "kind": "bullet",
+    "step": 3
+  },
+  {
+    "id": "s3b3",
+    "kind": "bullet",
+    "step": 3
+  },
+  {
+    "id": "s3b4",
+    "kind": "bullet",
+    "step": 3
+  },
+  {
+    "id": "s3tip",
+    "kind": "tip",
+    "step": 3
+  },
+  {
+    "id": "s4",
+    "kind": "step",
+    "step": 4
+  },
+  {
+    "id": "s4b1",
+    "kind": "bullet",
+    "step": 4
+  },
+  {
+    "id": "s4b2",
+    "kind": "bullet",
+    "step": 4
+  },
+  {
+    "id": "s4b3",
+    "kind": "bullet",
+    "step": 4
+  },
+  {
+    "id": "s4b4",
+    "kind": "bullet",
+    "step": 4
+  },
+  {
+    "id": "s4tip",
+    "kind": "tip",
+    "step": 4
+  },
+  {
+    "id": "s5",
+    "kind": "step",
+    "step": 5
+  },
+  {
+    "id": "s5b1",
+    "kind": "bullet",
+    "step": 5
+  },
+  {
+    "id": "s5b2",
+    "kind": "bullet",
+    "step": 5
+  },
+  {
+    "id": "s5b3",
+    "kind": "bullet",
+    "step": 5
+  },
+  {
+    "id": "s5b4",
+    "kind": "bullet",
+    "step": 5
+  },
+  {
+    "id": "s5tip",
+    "kind": "tip",
+    "step": 5
+  },
+  {
+    "id": "outro",
+    "kind": "outro",
+    "step": null
+  }
+]

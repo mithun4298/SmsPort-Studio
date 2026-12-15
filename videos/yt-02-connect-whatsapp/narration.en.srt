@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:04,500
+Connect a WhatsApp Business number to SMSPort with the Meta signup window, then set up billing and register the number for sending. In this video, we'll connect Your WhatsApp Number to SMSPort, step by step.
+
+2
+00:00:05,000 --> 00:00:09,500
+Before you start, keep these ready. An SMSPort workspace. A Facebook account that can manage your business at Meta. A phone number you own, with its country code, that can receive an SMS or a voice call. A number that is not in use on WhatsApp.
+
+3
+00:00:10,000 --> 00:00:14,500
+Step 1: Start WhatsApp Setup. This opens the official Meta signup window, where you link your WhatsApp number to SMSPort.
+
+4
+00:00:15,000 --> 00:00:19,500
+In the left menu, under Workspace & Setup, click WhatsApp Cloud Setup.
+
+5
+00:00:20,000 --> 00:00:24,500
+Click Start WhatsApp setup.
+
+6
+00:00:25,000 --> 00:00:29,500
+If nothing opens, allow popups for SMSPort in your browser and click the button again.
+
+7
+00:00:30,000 --> 00:00:34,500
+Tip: Do this once, before you create templates or send messages.
+
+8
+00:00:35,000 --> 00:00:39,500
+Step 2: Complete the Meta Window. Meta asks who you are, checks your phone number and asks you to approve access for SMSPort.
+
+9
+00:00:40,000 --> 00:00:44,500
+Log in with the Facebook account that manages your business.
+
+10
+00:00:45,000 --> 00:00:49,500
+Enter the phone number you want to use.
+
+11
+00:00:50,000 --> 00:00:54,500
+Choose a text message or a phone call, then type the code you receive.
+
+12
+00:00:55,000 --> 00:00:59,500
+Select your business portfolio and WhatsApp account, or create new ones.
+
+13
+00:01:00,000 --> 00:01:04,500
+Review the permissions and finish. Keep the SMSPort page open until the window closes.
+
+14
+00:01:05,000 --> 00:01:09,500
+Tip: Have the phone next to you before you start, because the code goes to that number.
+
+15
+00:01:10,000 --> 00:01:14,500
+Step 3: Check the Connection. The status card shows whether your number is connected, its quality and how many people you can message.
+
+16
+00:01:15,000 --> 00:01:19,500
+Look for API Status. It should show Connected.
+
+17
+00:01:20,000 --> 00:01:24,500
+Check that the business name and phone number are right.
+
+18
+00:01:25,000 --> 00:01:29,500
+Read Messaging Limit. For example, TIER_250 means 250 people in 24 hours.
+
+19
+00:01:30,000 --> 00:01:34,500
+If something is missing, click Refresh Sync under Workspace Assets.
+
+20
+00:01:35,000 --> 00:01:39,500
+Tip: Come back here whenever messages do not go out.
+
+21
+00:01:40,000 --> 00:01:44,500
+Step 4: Set Up Billing. Meta charges your business for messages, so your WhatsApp account needs a payment method at Meta.
+
+22
+00:01:45,000 --> 00:01:49,500
+Open WhatsApp Manager at Meta and add a payment method to your account.
+
+23
+00:01:50,000 --> 00:01:54,500
+Back in SMSPort, stay on the Business Accounts tab.
+
+24
+00:01:55,000 --> 00:01:59,500
+If you see Subscribe app, click it, so SMSPort receives your incoming messages.
+
+25
+00:02:00,000 --> 00:02:04,500
+Click Confirm billing. It changes to Billing confirmed.
+
+26
+00:02:05,000 --> 00:02:09,500
+Tip: Do it before your first campaign. Confirm billing only records it in SMSPort; the card is added at Meta.
+
+27
+00:02:10,000 --> 00:02:14,500
+Step 5: Register Your Number. Registration turns the number on for sending. The PIN protects it with two-step verification.
+
+28
+00:02:15,000 --> 00:02:19,500
+Click the Phone Numbers tab.
+
+29
+00:02:20,000 --> 00:02:24,500
+If the button already says Sender registered, you are done.
+
+30
+00:02:25,000 --> 00:02:29,500
+Otherwise, type a 6-digit PIN. If the number already has a two-step verification PIN, use that one.
+
+31
+00:02:30,000 --> 00:02:34,500
+Click Register sender, then keep the PIN in a safe place.
+
+32
+00:02:35,000 --> 00:02:39,500
+Tip: Use it when the number shows Registration: pending.
+
+33
+00:02:40,000 --> 00:02:44,500
+That's it. Next, watch: How to Create a WhatsApp Template. Find all guides at smsport.in, and subscribe so you don't miss the next episode.

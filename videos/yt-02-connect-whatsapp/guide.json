@@ -1,0 +1,235 @@
+{
+  "slug": "integrations/meta-whatsapp-cloud-api",
+  "url": "https://smsport.in/docs/integrations/meta-whatsapp-cloud-api",
+  "title": "How to Connect Your WhatsApp Number to SMSPort",
+  "description": "Connect a WhatsApp Business number to SMSPort with the Meta signup window, then set up billing and register the number for sending.",
+  "intro": "To connect WhatsApp to SMSPort, open WhatsApp Cloud Setup, click Start WhatsApp setup and complete the Meta window: log in with Facebook, verify your phone number with a code and approve access. Then add a payment method at Meta and register your number.",
+  "need": [
+    "An SMSPort workspace.",
+    "A Facebook account that can manage your business at Meta.",
+    "A phone number you own, with its country code, that can receive an SMS or a voice call.",
+    "A number that is not in use on WhatsApp."
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Start WhatsApp Setup",
+      "whatItIs": "This opens the official Meta signup window, where you link your WhatsApp number to SMSPort.",
+      "bullets": [
+        {
+          "text": "In the left menu, under Workspace & Setup, click WhatsApp Cloud Setup.",
+          "labels": [
+            "Workspace & Setup",
+            "WhatsApp Cloud Setup"
+          ]
+        },
+        {
+          "text": "Click Start WhatsApp setup.",
+          "labels": [
+            "Start WhatsApp setup"
+          ]
+        },
+        {
+          "text": "If nothing opens, allow popups for SMSPort in your browser and click the button again.",
+          "labels": []
+        }
+      ],
+      "whenToUse": "Do this once, before you create templates or send messages.",
+      "example": "A clinic connects its front desk number, so patients can reach it on WhatsApp.",
+      "shot": {
+        "src": "https://smsport.in/docs-screenshots/connect-whatsapp-start.webp",
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 0.0625,
+        "y": 0.0833,
+        "w": 0.6222,
+        "h": 0.4056
+      }
+    },
+    {
+      "n": 2,
+      "title": "Complete the Meta Window",
+      "whatItIs": "Meta asks who you are, checks your phone number and asks you to approve access for SMSPort.",
+      "bullets": [
+        {
+          "text": "Log in with the Facebook account that manages your business.",
+          "labels": []
+        },
+        {
+          "text": "Enter the phone number you want to use.",
+          "labels": []
+        },
+        {
+          "text": "Choose a text message or a phone call, then type the code you receive.",
+          "labels": []
+        },
+        {
+          "text": "Select your business portfolio and WhatsApp account, or create new ones.",
+          "labels": []
+        },
+        {
+          "text": "Review the permissions and finish. Keep the SMSPort page open until the window closes.",
+          "labels": []
+        }
+      ],
+      "whenToUse": "Have the phone next to you before you start, because the code goes to that number.",
+      "example": "You type +91 98765 43210, receive the code by SMS and enter it in the Meta window.",
+      "shot": {
+        "src": "https://smsport.in/docs-screenshots/connect-whatsapp-popup.webp",
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 0.0625,
+        "y": 0.0833,
+        "w": 0.6222,
+        "h": 0.4722
+      }
+    },
+    {
+      "n": 3,
+      "title": "Check the Connection",
+      "whatItIs": "The status card shows whether your number is connected, its quality and how many people you can message.",
+      "bullets": [
+        {
+          "text": "Look for API Status. It should show Connected.",
+          "labels": [
+            "API Status",
+            "Connected"
+          ]
+        },
+        {
+          "text": "Check that the business name and phone number are right.",
+          "labels": []
+        },
+        {
+          "text": "Read Messaging Limit. For example, TIER_250 means 250 people in 24 hours.",
+          "labels": [
+            "Messaging Limit"
+          ]
+        },
+        {
+          "text": "If something is missing, click Refresh Sync under Workspace Assets.",
+          "labels": [
+            "Refresh Sync",
+            "Workspace Assets"
+          ]
+        }
+      ],
+      "whenToUse": "Come back here whenever messages do not go out.",
+      "example": "API Status shows Connected, Quality Rating shows GREEN and Messaging Limit shows TIER_250.",
+      "shot": {
+        "src": "https://smsport.in/docs-screenshots/connect-whatsapp-connected.webp",
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 0.0625,
+        "y": 0.1322,
+        "w": 0.925,
+        "h": 0.3111
+      }
+    },
+    {
+      "n": 4,
+      "title": "Set Up Billing",
+      "whatItIs": "Meta charges your business for messages, so your WhatsApp account needs a payment method at Meta.",
+      "bullets": [
+        {
+          "text": "Open WhatsApp Manager at Meta and add a payment method to your account.",
+          "labels": []
+        },
+        {
+          "text": "Back in SMSPort, stay on the Business Accounts tab.",
+          "labels": [
+            "Business Accounts"
+          ]
+        },
+        {
+          "text": "If you see Subscribe app, click it, so SMSPort receives your incoming messages.",
+          "labels": [
+            "Subscribe app"
+          ]
+        },
+        {
+          "text": "Click Confirm billing. It changes to Billing confirmed.",
+          "labels": [
+            "Confirm billing",
+            "Billing confirmed"
+          ]
+        }
+      ],
+      "whenToUse": "Do it before your first campaign. Confirm billing only records it in SMSPort; the card is added at Meta.",
+      "example": "You add a company card in WhatsApp Manager, then click Confirm billing in SMSPort.",
+      "shot": {
+        "src": "https://smsport.in/docs-screenshots/connect-whatsapp-connected.webp",
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 0.0771,
+        "y": 0.62,
+        "w": 0.8957999999999999,
+        "h": 0.2489
+      }
+    },
+    {
+      "n": 5,
+      "title": "Register Your Number",
+      "whatItIs": "Registration turns the number on for sending. The PIN protects it with two-step verification.",
+      "bullets": [
+        {
+          "text": "Click the Phone Numbers tab.",
+          "labels": [
+            "Phone Numbers"
+          ]
+        },
+        {
+          "text": "If the button already says Sender registered, you are done.",
+          "labels": [
+            "Sender registered"
+          ]
+        },
+        {
+          "text": "Otherwise, type a 6-digit PIN. If the number already has a two-step verification PIN, use that one.",
+          "labels": []
+        },
+        {
+          "text": "Click Register sender, then keep the PIN in a safe place.",
+          "labels": [
+            "Register sender"
+          ]
+        }
+      ],
+      "whenToUse": "Use it when the number shows Registration: pending.",
+      "example": "After registration, the button changes to Sender registered and you can send a test message.",
+      "shot": {
+        "src": "https://smsport.in/docs-screenshots/connect-whatsapp-sender.webp",
+        "width": 1440,
+        "height": 900
+      },
+      "box": {
+        "x": 0.0771,
+        "y": 0.62,
+        "w": 0.8957999999999999,
+        "h": 0.2489
+      }
+    }
+  ],
+  "related": [
+    {
+      "href": "/docs/templates/create-template",
+      "title": "How to Create a WhatsApp Template"
+    },
+    {
+      "href": "/docs/campaigns/import-contacts",
+      "title": "How to Import Contacts"
+    },
+    {
+      "href": "/docs/integrations/whatsapp-throughput-and-rate-limits",
+      "title": "WhatsApp API Rate Limits"
+    }
+  ]
+}

@@ -6,7 +6,8 @@
   "scripts": {
     "record": "node tools/record.mjs",
     "render": "node tools/render-video.mjs",
-    "voice:test": "python tools/voice_samples.py"
+    "voice:test": "python tools/voice_samples.py",
+    "docs-video": "node tools/docs_video.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

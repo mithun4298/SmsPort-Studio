@@ -1,0 +1,60 @@
+/* SMSPort docs-to-video look (16:9), matching YouTube Episode 1: light mint canvas, Plus Jakarta Sans,
+   emerald accents, white cards, SMSPort pill top-left. Used by tools/docs_video.mjs. */
+@font-face { font-family: 'Jakarta'; src: url('PlusJakartaSans.ttf'); font-weight: 200 800; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: 'Jakarta', 'Segoe UI', sans-serif; color: #0f172a;
+  background: radial-gradient(1200px 700px at 15% 10%, #d1fae5 0%, transparent 60%),
+              radial-gradient(1000px 700px at 90% 95%, #e0f2fe 0%, transparent 60%),
+              linear-gradient(160deg, #e6f9ef 0%, #ffffff 48%, #f1f5f9 100%); }
+#root { width: 100%; height: 100%; position: relative; }
+.clip { position: absolute; inset: 0; }
+
+/* SMSPort pill */
+#pill { inset: auto; left: 36px; top: 30px; height: 58px; padding: 10px 22px; background: #fff; border-radius: 999px;
+  box-shadow: 0 8px 28px rgba(15,23,42,.16); display: flex; align-items: center; z-index: 50; }
+#pill img { height: 38px; }
+
+/* screenshot step */
+.frame { position: absolute; overflow: hidden; border-radius: 18px; background: #fff;
+  box-shadow: 0 30px 80px rgba(15,23,42,.22), 0 0 0 1px #e2e8f0; }
+.zoom { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.zoom img { display: block; }
+.hl { position: absolute; border: 3px solid #10b981; border-radius: 10px; transform-origin: 50% 50%;
+  box-shadow: 0 0 0 9999px rgba(15,23,42,.22), 0 0 22px rgba(16,185,129,.75); }
+.stepchip { position: absolute; left: 300px; top: 34px; height: 54px; display: flex; align-items: center; gap: 16px;
+  font-size: 32px; font-weight: 800; color: #0f172a; }
+.stepchip .n { width: 50px; height: 50px; border-radius: 14px; background: #10b981; color: #fff; display: grid; place-items: center; font-size: 28px; }
+.stepchip .of { font-size: 22px; font-weight: 700; color: #059669; background: #e6f9ef; border-radius: 999px; padding: 6px 16px; margin-left: 6px; }
+.tipcard { inset: auto; right: 150px; top: 150px; width: 560px; background: #fff; border: 2px solid #fde68a; border-radius: 22px;
+  padding: 22px 26px; font-size: 26px; line-height: 1.35; font-weight: 600; box-shadow: 0 18px 50px rgba(15,23,42,.25); z-index: 20; }
+.tipcard b { display: block; width: max-content; font-size: 18px; letter-spacing: .1em; color: #b45309; background: #fef3c7; border-radius: 999px; padding: 5px 14px; margin-bottom: 10px; }
+
+/* captions: below the screenshot frame, never over it */
+.caption { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 30px; z-index: 40; }
+.caption span { max-width: 1560px; text-align: center; font-size: 38px; line-height: 1.38; font-weight: 700; color: #fff;
+  background: rgba(15,23,42,.84); padding: 12px 28px; border-radius: 14px; }
+
+/* cards */
+.card { display: flex; align-items: center; justify-content: center; }
+.card-wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; text-align: center; margin-top: -60px; }
+.card-wrap .logo { height: 140px; }
+.kicker { font-size: 28px; font-weight: 800; letter-spacing: .16em; color: #059669; background: #e6f9ef; border: 2px solid #a7f3d0; border-radius: 999px; padding: 10px 30px; }
+.card-wrap h1 { font-size: 82px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em; max-width: 1600px; }
+.card-wrap .sub { font-size: 32px; color: #475569; font-weight: 600; }
+.need-wrap { display: flex; flex-direction: column; gap: 22px; width: 1300px; margin-top: -80px; }
+.need-wrap h2 { font-size: 64px; font-weight: 800; margin-bottom: 14px; }
+.need { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 22px; padding: 24px 30px; font-size: 32px; font-weight: 600;
+  box-shadow: 0 12px 34px rgba(15,23,42,.08); border: 1px solid #e2e8f0; }
+.need .tick { flex: none; width: 50px; height: 50px; border-radius: 50%; background: #10b981; color: #fff; display: grid; place-items: center; font-weight: 800; }
+.end-wrap { display: flex; gap: 90px; align-items: center; margin-top: -70px; }
+.end-wrap .left { display: flex; flex-direction: column; gap: 26px; width: 720px; }
+.end-wrap .logo { width: 520px; }
+.end-wrap h2 { font-size: 72px; font-weight: 800; }
+.end-wrap .url { font-size: 44px; font-weight: 800; color: #059669; }
+.subscribe { align-self: flex-start; background: #dc2626; color: #fff; font-size: 32px; font-weight: 800; border-radius: 16px; padding: 16px 32px; }
+.end-wrap .right { display: flex; flex-direction: column; gap: 20px; width: 760px; }
+.end-wrap .hd { font-size: 24px; font-weight: 800; letter-spacing: .16em; color: #64748b; }
+.ep { display: flex; align-items: center; gap: 22px; background: #fff; border-radius: 22px; padding: 26px 30px; font-size: 32px; font-weight: 700;
+  box-shadow: 0 12px 34px rgba(15,23,42,.08); border: 1px solid #e2e8f0; }
+.ep .n { flex: none; width: 64px; height: 64px; border-radius: 18px; background: #e6f9ef; color: #059669; display: grid; place-items: center; font-size: 26px; }
