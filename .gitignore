@@ -2,7 +2,7 @@
 node_modules/
 
 # Large / generated media: keep out of git
-models/
+/models/
 brand/audio/music/*
 !brand/audio/music/.gitkeep
 tools/__pycache__/

@@ -4,6 +4,17 @@ This file gives Claude Code (or any AI coding assistant) everything needed to cr
 
 ---
 
+## 0. First-Time Setup Check on a New Machine
+
+Before building a reel on a brand-new computer, check and fix missing dependencies automatically (only ask the user once for `SARVAM_API_KEY`):
+1. **`node_modules/` missing** → run `npm install`
+2. **`sarvamai` Python package missing** → run `python -m pip install -r requirements.txt`
+3. **`ffmpeg` missing** → run `winget install --id Gyan.FFmpeg -e`
+4. **`brand/audio/music/` empty** → run `python tools/fetch_audio_pack.py --music-only`
+5. **`.env` missing `SARVAM_API_KEY`** → copy `.env.example` to `.env` and ask the user once to provide their key.
+
+---
+
 ## 1. Studio Rules & Creative Standards (Must Follow)
 
 1. **Always include the SMSPort logo:** Use the small top pill `<img src="assets/logo-wide.png" alt="SMSPort" />` across scenes and the brand logo + `smsport.in` in the CTA.
@@ -38,9 +49,15 @@ Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_ree
    - Pick a **`music`** track or category folder (e.g. `"hybrid/cassette-pastel-nights.mp3"`, `"chillhop"`, `"activities/2-am-debug-loop.mp3"`).
    - **Global Audio Dynamics (Automatic):** `make_reel.py` automatically modulates voice energy per scene (`auto_dynamics` in `brand/brand.json` — faster/brighter `pace=1.08, pitch=0.08` on hooks/twists/CTAs, calmer/deeper `pace=0.92, pitch=-0.08` on `night`/`dark` scenes; override any scene directly via `pace`, `pitch`, `loudness`, or `speaker`) and applies FFmpeg `sidechaincompress` music auto-ducking (`auto_duck: true`, music ducks cleanly under voice/SFX and swells in pauses and outro).
    - Optional **`voice`** override (defaults to `brand/brand.json` `"aryaman_hi_ads"`).
-   - Assemble **`scenes`** from modular blocks in `templates/reel-engine/blocks/`:
-     - **Wabsyin storytelling blocks (preferred):** `wa_chat_phone`, `focus_beat` (`statement`, `orb`, `proof_card`, `bulb`), `twist_banner`, `cta_actions`
-     - **SaaS/feature blocks:** `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `industry_grid`, `wabsyin_scan`, `cta_brand`, or `custom`.
+   - Assemble **`scenes`** cleanly **without repeating back-to-back layouts**:
+     - **First check local engines & installed catalog (`templates/reel-engine/` + `templates/hf-catalog/`):**
+       - **SMSPort native blocks (`templates/reel-engine/blocks/`):** `wa_chat_phone`, `lead_drain_hook`, `kinetic_stat`, `drip_timeline`, `focus_beat` (`statement`, `orb`, `proof_card`, `bulb`), `twist_banner`, `wabsyin_scan`, `industry_grid`, `cta_actions`, `hook_phone`, `myth_galat`, `list_cards`, `api_connect`, `whatsapp_flow`, `live_dashboard`, `flow_diagram`, `pricing_compare`, `cta_brand`, `custom`.
+       - **87 Installed Official HyperFrames Blocks, 3D & Digital Solutions (`templates/hf-catalog/` via `hf_block`):** `vfx-iphone-device`, `ios26-liquid-glass`, `liquid-glass-widgets`, `exploded-stack`, `extruded-logo`, `apple-money-count`, `social-proof-card`, `star-rating-fill`, `product-turntable`, `code-3d-extrude`, `terminal-simulator`, `notification-cascade`, `message-thread-reveal`, `ai-chat-reveal`, `flowchart-vertical`, `bar-chart-race`, `carousel-vision-1`, etc. (see `templates/hf-catalog/CATALOG.md`). Always override `vars.brandLogo` → `"assets/logo-wide.png"`, `appName` → `"SMSPort"`, and domain → `"smsport.in"`.
+     - **Need a brand-new style not in local templates/hf-catalog?** Browse/install from the 447-item official catalog:
+       ```powershell
+       npx hyperframes catalog
+       npx hyperframes add <name> --dir=templates/hf-catalog --no-clipboard
+       ```
    - Use `[em:...]` (brand accent), `[red:...]` (danger), and **`[it:...]`** (`Playfair Display` serif-italic editorial contrast) inline tags in titles/captions.
    - Keep **1 concept per beat** (max 3 items on card blocks; zero walls of text).
 3. **Run 1 command to lint + generate cached Sarvam voices + build HTML + render + verify MP4:**

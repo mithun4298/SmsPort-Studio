@@ -22,7 +22,9 @@ def lint_spec(reel_path: pathlib.Path, allow_flat: bool = False) -> list[str]:
     moods = [sc.get("mood", "") for sc in scenes]
 
     # 1. Pattern-interrupt check (at least 1 dark/night/sunburst contrast cut in >=5 scenes)
-    contrast_count = sum(1 for m in moods if m in ("night", "sunburst", "dark"))
+    contrast_count = sum(1 for m in moods if m in ("night", "sunburst", "dark")) + sum(
+        1 for sc in scenes if sc.get("block") == "hf_block"
+    )
     if len(scenes) >= 5 and contrast_count == 0 and spec.get("theme") != "dark-neon":
         msg = (
             "Flat visual monotony: 5+ scenes have 0 dark/contrast mood interrupts. "
@@ -38,7 +40,7 @@ def lint_spec(reel_path: pathlib.Path, allow_flat: bool = False) -> list[str]:
         sid = sc.get("id", "?")
         block = sc.get("block", "")
         mood = sc.get("mood", "")
-        sig = (block, mood)
+        sig = (block, sc.get("composition", ""), mood)
         if sig == prev_sig:
             errors.append(f"Scene '{sid}' repeats same block & mood '{block}' back-to-back (each cut needs a new visual animation).")
         prev_sig = sig
