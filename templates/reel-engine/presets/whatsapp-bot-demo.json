@@ -1,0 +1,72 @@
+{
+  "preset_name": "whatsapp-bot-demo",
+  "description": "WhatsApp automation demo flow: real WhatsApp chat hook -> dark pain interrupt -> shared team inbox -> interactive 1-tap booking -> sunburst twist -> live metrics -> keyword comment CTA.",
+  "theme": "mint",
+  "music": "chillhop",
+  "music_volume": 0.15,
+  "music_swell_volume": 0.28,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "wa_chat_phone",
+      "top_kicker": "STOP!",
+      "contact": "SMSPort Desk",
+      "initials": "SP",
+      "messages": [
+        {"from": "out", "text": "Price list aur kal ka slot?", "time": "9:41"},
+        {"from": "in", "text": "Sent! Kal 11:00 AM booked ✅", "time": "9:41"}
+      ],
+      "bottom_caption": "Ye kaam [it:insaan] nahi, bot karta hai",
+      "tts": "रुको! ये रिप्लाई किसी इंसान ने नहीं, व्हाट्सएप एआई बॉट ने भेजा।"
+    },
+    {
+      "id": "pain",
+      "block": "pain_popups",
+      "mood": "dark",
+      "title": "Manual karne par [red:ye hota hai!]",
+      "owner": "Staff Overloaded",
+      "alerts": [
+        {"icon": "⛔", "title": "Number Blocked", "sub": "Unofficial bulk spam trigger"},
+        {"icon": "⏰", "title": "Leads Missed", "sub": "2-hour late reply = customer gone"},
+        {"icon": "📵", "title": "Zero Tracking", "sub": "Chats lost across personal phones"}
+      ],
+      "tts": "मैनुअल रिप्लाई करने पर नंबर ब्लॉक होता है, लीड्स छूटती हैं, और डेटा बिखर जाता है।"
+    },
+    {
+      "id": "inbox",
+      "block": "shared_inbox",
+      "title": "Ek Smart [em:Team Inbox]",
+      "tts": "एसएमएसपोर्ट के शेयर्ड इनबॉक्स में पूरी टीम और एआई बॉट एक साथ काम करते हैं।"
+    },
+    {
+      "id": "demo",
+      "block": "whatsapp_flow",
+      "title": "[it:1-Tap] Auto Booking",
+      "user_msg": "Kal ka demo slot chahiye",
+      "slots": ["11:00 AM", "4:00 PM", "6:30 PM"],
+      "active_idx": 1,
+      "confirm_title": "✅ Demo Confirmed!",
+      "confirm_sub": "Calendar sync + reminder active",
+      "tts": "कस्टमर एक टैप करता है और स्लॉट अपने आप कन्फर्म हो जाता है।"
+    },
+    {
+      "id": "twist",
+      "block": "twist_banner",
+      "mood": "sunburst",
+      "kicker": "ZERO BAN RISK",
+      "word": "OFFICIAL",
+      "subtitle": "100% Verified [it:Meta Cloud API] par!",
+      "tts": "और सबसे बड़ी बात — ये सब हंड्रेड परसेंट ऑफिशियल मेटा एपीआई पर चलता है।"
+    },
+    {
+      "id": "cta",
+      "block": "comment_cta",
+      "kicker": "Try it free today",
+      "title": "Comment [em:DEMO] now",
+      "keyword": "DEMO",
+      "dm_title": "Free setup link sent!",
+      "dm_sub": "WhatsApp Automation Kit unlocked",
+      "tts": "नीचे डेमो कमेंट करें और अपना फ्री सेटअप लिंक अभी पाएँ!"
+    }
+  ]
+}

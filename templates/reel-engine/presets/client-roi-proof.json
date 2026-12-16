@@ -1,0 +1,68 @@
+{
+  "preset_name": "client-roi-proof",
+  "description": "High-converting ROI & cost-saving breakdown: ad spend drain -> myth buster -> busy staff split -> pricing compare -> sunburst twist -> live metrics -> CTA.",
+  "theme": "paper-kit",
+  "music": "hybrid/vhs-heartbeat.mp3",
+  "music_volume": 0.15,
+  "music_swell_volume": 0.28,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "ad_spend",
+      "title": "Roz [red:₹15,000] Ads pe... par conversion?",
+      "tts": "ऐड्स पर हज़ारों खर्च कर रहे हो, लेकिन व्हाट्सएप पर कन्वर्ज़न अटक रहा है?"
+    },
+    {
+      "id": "myth",
+      "block": "myth_galat",
+      "headline": "GALAT.",
+      "strike_text": "Aur staff hire karna padega",
+      "subtitle": "Ek Smart Bot [it:10x fast] kaam karta hai",
+      "tts": "गलत! ज़्यादा स्टाफ रखने से नहीं — एक स्मार्ट ऑटोमेशन से सेल्स दस गुना तेज़ होती है।"
+    },
+    {
+      "id": "busy",
+      "block": "split_busy",
+      "title": "Staff [red:Busy], Customers [em:Waiting]",
+      "tts": "जब टीम कॉल्स में बिज़ी होती है, तब पचासों ग्राहक रिप्लाई का इंतज़ार करके चले जाते हैं।"
+    },
+    {
+      "id": "compare",
+      "block": "pricing_compare",
+      "title": "Manual Team vs [em:SMSPort AI]",
+      "left": {"badge": "OLD", "name": "Manual Desk", "price": "₹25k/mo", "items": ["Office hours only", "Missed follow-ups", "Human delay"]},
+      "right": {"badge": "SMART", "name": "SMSPort AI", "price": "24×7 AI", "items": ["2-sec instant reply", "Auto reminders", "Zero missed leads"]},
+      "tts": "पच्चीस हज़ार महीने के मैनुअल खर्चे की जगह चौबीसों घंटे चलने वाला दो सेकंड का रिप्लाई सिस्टम।"
+    },
+    {
+      "id": "twist",
+      "block": "twist_banner",
+      "mood": "sunburst",
+      "kicker": "REAL RESULT",
+      "word": "3X ROI",
+      "subtitle": "Same ad budget mein [it:teen guna] bookings!",
+      "tts": "नतीजा? उसी ऐड बजट में तीन गुना ज़्यादा कन्वर्ज़न।"
+    },
+    {
+      "id": "metrics",
+      "block": "live_dashboard",
+      "title": "Live [em:Growth] Tracker",
+      "card_title": "Monthly ROI Impact",
+      "badge": "+3x ROI",
+      "metrics": [
+        {"label": "Reply Speed", "steps": ["45m", "3m", "1.4s"], "pct": "96%"},
+        {"label": "Lead Recovery", "steps": ["18%", "55%", "89%"], "pct": "89%", "color": "blue"}
+      ],
+      "sync_row": {"title": "CRM + Sheets Synced", "sub": "Official Meta API", "badge": "✓ Live"},
+      "tts": "एक पॉइंट चार सेकंड रिप्लाई और हर लीड ऑटो ट्रैक।"
+    },
+    {
+      "id": "cta",
+      "block": "cta_brand",
+      "title": "Abhi [em:Start] karein",
+      "button": "Start Free Trial →",
+      "follow": "✓ Follow @smsport.in",
+      "tts": "अभी एसएमएसपोर्ट डॉट इन पर अपना फ्री ट्रायल शुरू करें।"
+    }
+  ]
+}

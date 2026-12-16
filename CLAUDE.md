@@ -35,7 +35,11 @@ Before building a reel on a brand-new computer, check and fix missing dependenci
 
 ## 2. How to Create a New 9:16 Reel Fast (Low-Token Modular Engine)
 
-Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_reel.py`** so you only write a short `reel.json` (~40 lines) instead of full HTML/CSS:
+Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_reel.py`** so you only write a short `reel.json` (~40 lines) instead of full HTML/CSS (or run `python tools/auto_reel.py --topic "..." --name <slug>` for **zero-coding-token** Sarvam-powered creation):
+
+1. **Token-Saver Rule — Read ONLY `BLOCKS_CHEATSHEET.md` first:**
+   Before reading individual `.py` or `.html` block files, read **`templates/reel-engine/BLOCKS_CHEATSHEET.md`** — it contains the visually verified dimensions, aspect-ratio flags (`9:16` vs `16:9`), exact JSON keys, and gotchas for all **28 native blocks** and **87 `hf-catalog` blocks**.
+   Use starter presets in `templates/reel-engine/presets/` (`whatsapp-bot-demo`, `digital-agency-3d`, `client-roi-proof`, `wabsyin-story`).
 
 1. **Ensure music library exists locally:**
    If `brand/audio/music/` has no `.mp3` files yet, run:
@@ -77,6 +81,8 @@ Use the modular **`reel-engine`** (`templates/reel-engine/`) + **`tools/make_ree
 | What | Path |
 |---|---|
 | Modular 9:16 engine (themes + blocks) | `templates/reel-engine/` |
+| Verified block & `vars` reference (read first!) | `templates/reel-engine/BLOCKS_CHEATSHEET.md` |
+| 1-command zero-coding-token reel generator | `tools/auto_reel.py` |
 | 1-command 9:16 reel builder | `tools/make_reel.py` |
 | Sample `tech-grid` reel spec | `videos/whatsapp-bulk-reel/reel.json` |
 | Brand palette, font, voice & audio defaults | `brand/brand.json` |

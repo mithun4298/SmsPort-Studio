@@ -1,0 +1,83 @@
+{
+  "preset_name": "digital-agency-3d",
+  "description": "Digital solutions / agency growth reel mixing native animated hooks, dark hero stat, drip workflow, official photorealistic notification-cascade, sunburst twist & 2x3 industry grid.",
+  "theme": "emerald-kinetic",
+  "music": "funk-soul/cassette-basement-bounce.mp3",
+  "music_volume": 0.16,
+  "music_swell_volume": 0.28,
+  "scenes": [
+    {
+      "id": "hook",
+      "block": "lead_drain_hook",
+      "title": "Ads chalaye par [red:5 min] late?",
+      "subtitle": "Slow reply se [it:customer] gaya!",
+      "leads": [
+        {"badge": "R", "name": "Rahul · Price?", "query": "Meta Lead · 5m ago", "wait": "Waiting", "lost": "Lost ✕"},
+        {"badge": "P", "name": "Priya · Demo?", "query": "Website Form · 18m", "wait": "No Reply", "lost": "Cold ✕"}
+      ],
+      "tts": "ऐड्स तो चला दिए, पर पाँच मिनट लेट रिप्लाई में कस्टमर कॉम्पिटिटर के पास चला गया!"
+    },
+    {
+      "id": "stat",
+      "block": "kinetic_stat",
+      "mood": "dark",
+      "tag": "SPEED MATTERS",
+      "stat": "78%",
+      "percent": 78,
+      "title": "Clients unhe chunte jo [it:pehle] reply dein.",
+      "tts": "सेवेंटी एट परसेंट क्लाइंट्स उसी को चुनते हैं जो सबसे पहले रिप्लाई करता है।"
+    },
+    {
+      "id": "alerts",
+      "block": "hf_block",
+      "composition": "notification-cascade",
+      "vars": {
+        "notifTitle": "New Lead Booked",
+        "message1": "Meta Ad lead auto-replied in 2s",
+        "message2": "Brochure & pricing sent on WhatsApp",
+        "message3": "4:00 PM discovery call confirmed",
+        "message4": "CRM synced · Zero staff effort",
+        "appName": "SMSPort",
+        "headlineTop": "24×7 AUTO",
+        "headlineAccent": "CONVERSION",
+        "footerText": "smsport.in"
+      },
+      "tts": "एसएमएसपोर्ट के साथ हर नई लीड को दो सेकंड में ब्रोशर, प्राइसिंग और कॉल कन्फर्मेशन मिल जाता है।"
+    },
+    {
+      "id": "twist",
+      "block": "twist_banner",
+      "mood": "sunburst",
+      "kicker": "HAR BUSINESS KE LIYE",
+      "word": "UPGRADE",
+      "subtitle": "Website, CRM aur Ads sab [it:ek jagah] connect!",
+      "tts": "चाहे वेबसाइट हो, सीआरएम या इंस्टाग्राम ऐड्स — सब कुछ एक जगह कनेक्ट होता है!"
+    },
+    {
+      "id": "sectors",
+      "block": "industry_grid",
+      "title": "Every [it:Digital Solution] Ready",
+      "tiles": [
+        {"icon": "💻", "label": "SaaS & Websites", "hot": true},
+        {"icon": "📱", "label": "App & Tech"},
+        {"icon": "🏥", "label": "Clinics"},
+        {"icon": "🛍️", "label": "E-Commerce"},
+        {"icon": "🎓", "label": "EdTech"},
+        {"icon": "🏠", "label": "Real Estate"}
+      ],
+      "tts": "सॉफ्टवेयर, वेबसाइट, ई-कॉमर्स हो या क्लिनिक — हर डिजिटल बिज़नेस के लिए रेडी।"
+    },
+    {
+      "id": "cta",
+      "block": "cta_actions",
+      "top_title": "Ready to [it:scale]?",
+      "actions": [
+        {"icon": "go", "label": "Book Free Demo"},
+        {"icon": "save", "label": "Save This Reel"},
+        {"icon": "share", "label": "Share With Team"}
+      ],
+      "title": "Visit [it:smsport.in] today.",
+      "tts": "आज ही एसएमएसपोर्ट डॉट इन पर अपना फ्री डेमो बुक करें।"
+    }
+  ]
+}
