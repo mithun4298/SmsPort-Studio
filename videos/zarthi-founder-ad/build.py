@@ -173,13 +173,13 @@ sfx("ding", st + 3.3, 0.4)
 
 # 5. PAYX (dark interrupt) --------------------------------------------------
 st, _ = S["payx"]
-x1 = words("x1w", "Then continue with *Zarthi* *PayX.*", st + 0.15, 0.13)
+x1 = words("x1w", "Then continue with *Zarthi* *PayZ.*", st + 0.15, 0.13)
 rows = [("Pay as you go", "Only for work delivered"), ("₹0 upfront", "No advance, no retainer"), ("No lock-in", "Jitna kaam, utna payment")]
 rows_html = "".join(f'<div class="px-row r{i}"><div class="px-check">✓</div><div><b>{a}</b><small>{b}</small></div></div>' for i, (a, b) in enumerate(rows, 1))
 scenes.append(scene("payx", f'''
 <div class="stack">
   <div class="headline light">{x1}</div>
-  <div class="px-card"><div class="px-head"><span>Zarthi <em>PayX</em></span><span class="px-pill">Upfront ₹0</span></div>{rows_html}</div>
+  <div class="px-card"><div class="px-head"><span>Zarthi <em>PayZ</em></span><span class="px-pill">Upfront ₹0</span></div>{rows_html}</div>
 </div>''', "dark"))
 T("#sc-payx .px-card", "{opacity:0, y:50, scale:0.95}", '{opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}', st + 0.9)
 for i in range(1, 4):
