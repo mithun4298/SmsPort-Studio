@@ -1,0 +1,71 @@
+
+/* ---- v2: d2c podcast-insert look ---- */
+.bg.v2 { background: linear-gradient(180deg, #f7f5f1 0%, #f1eee8 100%); }
+.scene.sun { background: radial-gradient(120% 70% at 50% 35%, #ffc65a 0%, #FFB42A 55%, #e99c12 100%); }
+.sun .headline { color: var(--ink); }
+.sun .kw.it { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 8px; text-underline-offset: 12px; text-decoration-color: #fff; }
+.headline.xl { font-size: 84px; line-height: 1.15; }
+.headline.md { font-size: 64px; }
+.quote-mark { font-family: "Poppins"; font-weight: 800; font-size: 220px; line-height: 0.6; height: 110px; color: var(--ink); }
+.who { font-family: "Mulish"; font-weight: 700; font-size: 38px; color: rgba(38,38,38,0.75); }
+
+.cap { position: absolute; left: 0; right: 0; top: 1580px; display: flex; justify-content: center; opacity: 0; }
+.cap span { font-family: "Poppins"; font-style: italic; font-weight: 700; font-size: 50px; color: #fff; padding: 12px 30px; border-radius: 16px; background: rgba(20,20,20,0.62); }
+
+.win { position: relative; background: #fff; border-radius: 30px; box-shadow: 0 24px 70px rgba(38,38,38,0.12); border: 1px solid #ebe8e2; text-align: left; }
+.win-dots { position: absolute; top: 26px; left: 30px; display: flex; gap: 10px; }
+.win-dots i { width: 16px; height: 16px; border-radius: 50%; background: #e2ded6; }
+.win-dots i:first-child { background: #ff6b5f; } .win-dots i:nth-child(2) { background: var(--y); } .win-dots i:nth-child(3) { background: #3cc06a; }
+.win-title { font-family: "Mulish"; font-weight: 800; font-size: 26px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); }
+.win-title.big { font-family: "Poppins"; font-size: 40px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 700; }
+
+.fn-card { width: 880px; padding: 80px 50px 50px; display: flex; flex-direction: column; gap: 34px; }
+.fn-top { display: flex; justify-content: space-between; font-weight: 600; font-size: 36px; margin-bottom: 12px; }
+.fn-top b.bad { color: var(--red); }
+.fn-track { height: 34px; border-radius: 17px; background: #f1eee8; overflow: hidden; }
+.fn-bar { display: block; height: 100%; border-radius: 17px; background: var(--ink); transform-origin: left center; }
+.fn-bar.bad { background: var(--red); }
+.fn-note { align-self: flex-end; background: rgba(199,65,58,0.12); color: var(--red); font-weight: 800; font-size: 36px; padding: 10px 26px; border-radius: 99px; }
+
+.serif-word { font-family: "Poppins"; font-style: italic; font-weight: 400; font-size: 230px; letter-spacing: -6px; color: var(--y); line-height: 1; }
+
+.head-swap { position: relative; width: 920px; height: 200px; }
+.head-swap .headline { position: absolute; inset: 0; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 0 18px; }
+.px-stage { position: relative; width: 900px; height: 640px; }
+.tiles { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tile { background: #fff; border-radius: 22px; padding: 20px; box-shadow: 0 14px 40px rgba(38,38,38,0.10); display: flex; flex-direction: column; gap: 14px; }
+.tile-h { height: 18px; width: 50%; border-radius: 9px; background: var(--ink); }
+.tile-b { flex: 1; border-radius: 14px; background: linear-gradient(135deg, #fff0cf, #ffd27a); }
+.t2 .tile-b, .t4 .tile-b { background: linear-gradient(135deg, #ecebe8, #cfcac2); }
+.tile-l { height: 14px; border-radius: 7px; background: #ecebe8; }
+.jr-card { position: absolute; inset: 60px 0 60px; padding: 80px 40px 40px; }
+.jr-card .win-title { margin-top: 0; }
+.jr-card .journey { position: absolute; inset: 150px 40px 50px; }
+.jr-card .node { width: 170px; height: 170px; }
+.jr-card .node b { font-size: 32px; }
+
+.ring-wrap { position: relative; width: 560px; height: 560px; }
+.ring-track { position: absolute; inset: 0; border-radius: 50%; border: 34px solid rgba(255,255,255,0.08); }
+.ring-arc { position: absolute; inset: 0; border-radius: 50%; border: 34px solid transparent; border-top-color: var(--y); border-right-color: var(--y); }
+.ring-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.ring-in b { font-size: 170px; font-weight: 800; line-height: 1; letter-spacing: -4px; }
+.ring-in span { font-family: "Mulish"; font-weight: 700; font-size: 34px; color: #cfcfcf; margin-top: 10px; }
+
+.cal-card { width: 880px; padding: 44px 46px; display: flex; flex-direction: column; gap: 28px; }
+.cal { display: flex; gap: 18px; }
+.cal-col { flex: 1; display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.cal-col small { font-family: "Mulish"; font-weight: 700; font-size: 26px; color: var(--grey); text-align: center; }
+.blk { height: 92px; border-radius: 12px; display: block; }
+.blk.y { background: var(--y); } .blk.k { background: var(--ink); } .blk.g { background: #e4e0d8; }
+.legend { display: flex; gap: 30px; font-family: "Mulish"; font-weight: 700; font-size: 26px; color: var(--grey); }
+.legend i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; margin-right: 10px; vertical-align: -2px; }
+.legend i.y { background: var(--y); } .legend i.k { background: var(--ink); } .legend i.g { background: #cfcac2; }
+.tags { display: flex; gap: 18px; }
+.tags span { background: var(--ink); color: #fff; font-weight: 600; font-size: 34px; padding: 14px 30px; border-radius: 99px; }
+
+.lock { display: flex; flex-direction: column; align-items: center; gap: 22px; margin-top: 40px; }
+.lk-a { background: #fff; border-radius: 99px; padding: 26px 60px; }
+.lk-a img { height: 70px; display: block; }
+.lk-plus { width: 96px; height: 96px; border-radius: 50%; background: var(--y); color: var(--ink); font-size: 70px; font-weight: 700; display: flex; align-items: center; justify-content: center; line-height: 1; box-shadow: 0 0 0 10px rgba(255,180,42,0.25); }
+.lk-b { background: #1b1b1b; border: 2px solid #444; color: #fff; font-weight: 600; font-size: 40px; padding: 22px 50px; border-radius: 99px; }
+#sc-cta .cta-btn { margin-top: 60px; }
